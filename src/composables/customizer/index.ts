@@ -54,5 +54,19 @@ export function useApplyCustomizer() {
         document.documentElement.style.fontSize = `${store.settings.fontSize}px`
     })
 
+    // Phone browsers tint their toolbar with this.
+    const themeColorMeta =
+        document.querySelector<HTMLMetaElement>('meta[name="theme-color"]') ??
+        document.head.appendChild(
+            Object.assign(document.createElement('meta'), {
+                name: 'theme-color'
+            })
+        )
+    watchEffect(() => {
+        themeColorMeta.content = String(
+            theme.themes.value[store.resolvedTheme].colors.background
+        )
+    })
+
     return computed(() => buildComponentDefaults(store.settings))
 }

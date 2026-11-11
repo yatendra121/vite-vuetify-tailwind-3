@@ -61,11 +61,14 @@
     <script>
       // Match the saved theme so dark mode doesn't start with a white flash.
       try {
-        var mode = JSON.parse(localStorage.getItem('app_customizer') || '{}')
-          .settings?.mode
+        // Same order as the customizer store: its settings, then the old
+        // toggle's key. With neither the app starts light.
+        var mode =
+          JSON.parse(localStorage.getItem('app_customizer') || '{}').settings
+            ?.mode || localStorage.getItem('app_theme')
         if (
           mode === 'dark' ||
-          ((!mode || mode === 'system') &&
+          (mode === 'system' &&
             matchMedia('(prefers-color-scheme: dark)').matches)
         )
           document.getElementById('initial_startup').className = 'dark'

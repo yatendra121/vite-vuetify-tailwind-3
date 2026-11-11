@@ -24,11 +24,33 @@
     />
 
 
-    <v-btn
-      :icon="theme === 'dark' ? mdiWeatherSunny : mdiWeatherNight"
-      :aria-label="theme === 'dark' ? 'Use light theme' : 'Use dark theme'"
-      @click="appStore.changeTheme()"
-    />
+    <v-menu location="bottom end">
+      <template #activator="{ props }">
+        <v-btn
+          v-bind="props"
+          :icon="modeIcon"
+          :aria-label="`Theme: ${modeLabel}`"
+        />
+      </template>
+      <v-list class="py-1" min-width="180" aria-label="Theme">
+        <v-list-item
+          v-for="option in modeOptions"
+          :key="option.value"
+          :prepend-icon="option.icon"
+          :title="option.title"
+          :subtitle="option.value === 'system' ? `Now ${customizer.resolvedTheme}` : undefined"
+          :active="customizer.settings.mode === option.value"
+          color="primary"
+          role="menuitemradio"
+          :aria-checked="customizer.settings.mode === option.value"
+          @click="customizer.setMode(option.value)"
+        >
+          <template v-if="customizer.settings.mode === option.value" #append>
+            <v-icon :icon="mdiCheck" size="18" />
+          </template>
+        </v-list-item>
+      </v-list>
+    </v-menu>
 
     <v-btn
       :icon="mdiBellOutline"
@@ -92,12 +114,12 @@ import { useDisplay } from 'vuetify'
 import {
   mdiAccountCircleOutline,
   mdiBellOutline,
+  mdiCheck,
   mdiChevronDown,
   mdiLogout,
-  mdiTuneVariant,
-  mdiWeatherNight,
-  mdiWeatherSunny
+  mdiTuneVariant
 } from '@mdi/js'
+import { MODE_OPTIONS as modeOptions } from '@/layouts/Admin/Customizer/modes'
 import { useAppStore } from '@/store/reactivity/app'
 import { useProfileStore } from '@/store/reactivity/profile'
 import { useCustomizerStore } from '@/store/reactivity/customizer'
@@ -117,7 +139,16 @@ const horizontal = computed(
 //State management
 const appStore = useAppStore()
 const profileStore = useProfileStore()
-const theme = computed(() => appStore.themeValue)
+const currentMode = computed(
+  () => modeOptions.find(({ value }) => value === customizer.settings.mode)!
+)
+// In system mode, show what's on screen so the icon matches the page.
+const modeIcon = computed(() =>
+  customizer.settings.mode === 'system'
+    ? modeOptions.find(({ value }) => value === customizer.resolvedTheme)!.icon
+    : currentMode.value.icon
+)
+const modeLabel = computed(() => currentMode.value.title)
 const authProfile = computed(() => profileStore.authProfile)
 
 const initials = computed(() => getInitials(authProfile.value?.name))

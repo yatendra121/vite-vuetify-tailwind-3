@@ -3,6 +3,7 @@ import {
     buildComponentDefaults,
     cloneDefaults,
     COLOR_PRESETS,
+    contrastRatio,
     DEFAULT_SETTINGS,
     foregroundFor,
     sanitizeSettings
@@ -121,5 +122,18 @@ describe('buildComponentDefaults', () => {
         for (const name of ['VBtn', 'VCard', 'VTextField', 'VAlert']) {
             expect(defaults[name].rounded).toBe(0)
         }
+    })
+})
+
+describe('contrastRatio', () => {
+    it('is 21 for black on white and 1 for a color on itself', () => {
+        expect(contrastRatio('#000000', '#FFFFFF')).toBeCloseTo(21, 1)
+        expect(contrastRatio('#FFFFFF', '#000000')).toBeCloseTo(21, 1)
+        expect(contrastRatio('#14633F', '#14633F')).toBe(1)
+    })
+
+    it('flags the lime accent as low contrast on the light background', () => {
+        expect(contrastRatio('#C8F13A', '#F5F6F1')).toBeLessThan(3)
+        expect(contrastRatio('#14633F', '#F5F6F1')).toBeGreaterThan(4.5)
     })
 })

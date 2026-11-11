@@ -40,11 +40,7 @@ export const useAppStore = defineStore('app', {
             this.sidebar = val
         },
         changeTheme() {
-            const customizer = useCustomizerStore()
-            customizer.update(
-                'mode',
-                customizer.resolvedTheme === 'light' ? 'dark' : 'light'
-            )
+            useCustomizerStore().toggleMode()
         },
         startLoading() {
             this.loading = true

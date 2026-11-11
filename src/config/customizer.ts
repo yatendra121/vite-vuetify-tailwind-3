@@ -198,7 +198,7 @@ export const cloneDefaults = (): CustomizerSettings => ({
     colors: { light: {}, dark: {} }
 })
 
-const isHex = (value: unknown): value is string =>
+export const isHex = (value: unknown): value is string =>
     typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value)
 
 const sanitizeColors = (value: unknown): ColorOverrides => {
@@ -282,6 +282,12 @@ const luminance = (hex: string) => {
         0.7152 * channel((number >> 8) & 255) +
         0.0722 * channel(number & 255)
     )
+}
+
+/** WCAG contrast ratio between two hex colors, from 1 to 21. */
+export const contrastRatio = (a: string, b: string) => {
+    const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+    return (high + 0.05) / (low + 0.05)
 }
 
 /** The readable text color to put on a background color. */

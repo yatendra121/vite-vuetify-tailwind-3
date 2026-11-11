@@ -40,55 +40,165 @@
       >
         <v-expansion-panel value="theme" title="Theme">
           <v-expansion-panel-text>
-            <OptionChips
-              label="Mode"
+            <p class="text-body-small font-weight-medium mb-1">Mode</p>
+            <v-btn-toggle
               :model-value="settings.mode"
-              :options="modes"
-              @update:model-value="set('mode', $event)"
-            />
+              mandatory
+              divided
+              border
+              rounded="lg"
+              density="comfortable"
+              color="primary"
+              class="d-flex mb-1"
+              aria-label="Mode"
+              @update:model-value="store.setMode($event)"
+            >
+              <v-btn
+                v-for="option in modeOptions"
+                :key="option.value"
+                :value="option.value"
+                :prepend-icon="option.icon"
+                class="flex-1-1 text-none"
+              >
+                {{ option.title }}
+              </v-btn>
+            </v-btn-toggle>
+            <p class="text-body-small text-medium-emphasis mb-4">
+              <template v-if="settings.mode === 'system'">
+                Following your device, now {{ store.resolvedTheme }}.
+              </template>
+              <template v-else>Always {{ settings.mode }}.</template>
+            </p>
+
             <p class="text-body-small font-weight-medium mb-2">Color theme</p>
-            <div class="d-flex flex-wrap ga-1">
+            <div class="preset-grid mb-2">
               <v-btn
                 v-for="preset in presets"
                 :key="preset.id"
-                variant="text"
+                :variant="settings.preset === preset.id ? 'tonal' : 'text'"
+                :color="settings.preset === preset.id ? 'primary' : 'on-surface'"
                 rounded="lg"
                 height="auto"
                 min-width="0"
-                class="pa-2"
+                class="pa-2 text-none border"
+                :class="settings.preset === preset.id ? 'border-primary border-opacity-100' : 'border-opacity-25'"
                 :aria-pressed="settings.preset === preset.id"
                 :aria-label="`${preset.name} color theme`"
                 @click="store.applyPreset(preset.id)"
               >
                 <div class="d-flex flex-column align-center ga-1">
-                  <v-avatar :color="preset[store.resolvedTheme].primary" size="36">
+                  <div class="preset-dots" aria-hidden="true">
+                    <span
+                      v-for="key in previewKeys"
+                      :key="key"
+                      :style="{ background: preset[store.resolvedTheme][key] }"
+                    />
+                  </div>
+                  <span class="text-body-small d-flex align-center ga-1">
                     <v-icon
                       v-if="settings.preset === preset.id"
                       :icon="mdiCheck"
-                      size="20"
+                      size="14"
                     />
-                  </v-avatar>
-                  <span class="text-body-small">{{ preset.name }}</span>
+                    {{ preset.name }}
+                  </span>
                 </div>
               </v-btn>
             </div>
+            <p
+              v-if="store.customColorCount"
+              class="text-body-small text-medium-emphasis mb-2"
+            >
+              Picking a color theme replaces your
+              {{ store.customColorCount }} custom
+              {{ store.customColorCount === 1 ? 'color' : 'colors' }}.
+            </p>
+            <v-btn
+              variant="text"
+              size="small"
+              :prepend-icon="mdiRestore"
+              :disabled="themeIsDefault"
+              class="px-1"
+              @click="store.resetTheme()"
+            >
+              Reset theme
+            </v-btn>
           </v-expansion-panel-text>
         </v-expansion-panel>
 
-        <v-expansion-panel value="colors" title="Colors">
+        <v-expansion-panel value="colors">
+          <v-expansion-panel-title>
+            Colors
+            <v-chip
+              v-if="store.customColorCount"
+              size="x-small"
+              variant="tonal"
+              color="primary"
+              class="ms-2"
+            >
+              {{ store.customColorCount }} custom
+            </v-chip>
+          </v-expansion-panel-title>
           <v-expansion-panel-text>
             <p class="text-body-small text-medium-emphasis mb-2">
-              Custom colors apply to the {{ store.resolvedTheme }} theme.
+              Each mode keeps its own colors.
+            </p>
+            <v-btn-toggle
+              v-model="editTheme"
+              mandatory
+              divided
+              border
+              rounded="lg"
+              density="compact"
+              color="primary"
+              class="d-flex mb-2"
+              aria-label="Colors for"
+            >
+              <v-btn
+                v-for="name in themeNames"
+                :key="name"
+                :value="name"
+                class="flex-1-1 text-none"
+              >
+                {{ capitalize(name) }} mode
+                <v-icon
+                  v-if="name === store.resolvedTheme"
+                  :icon="mdiEyeOutline"
+                  size="14"
+                  class="ms-1"
+                  aria-label="(on screen)"
+                />
+              </v-btn>
+            </v-btn-toggle>
+            <p
+              v-if="editTheme !== store.resolvedTheme"
+              class="text-body-small text-medium-emphasis mb-2"
+            >
+              You're editing {{ editTheme }} mode, so the page won't change
+              until you switch to it.
             </p>
             <v-list class="pa-0" density="compact" bg-color="rgba(0, 0, 0, 0)">
               <ColorSwatch
-              v-for="name in colorNames"
-              :key="name"
-              :label="capitalize(name)"
-              :color="currentColor(name)"
-              @change="store.setColor(name, $event)"
-            />
+                v-for="name in colorNames"
+                :key="name"
+                :label="capitalize(name)"
+                :color="currentColor(name)"
+                :background="String(theme.themes.value[editTheme].colors.background)"
+                :custom="name in settings.colors[editTheme]"
+                @change="store.setColor(name, $event, editTheme)"
+                @reset="store.clearColor(name, editTheme)"
+              />
             </v-list>
+            <v-btn
+              variant="text"
+              size="small"
+              :prepend-icon="mdiRestore"
+              :disabled="!Object.keys(settings.colors[editTheme]).length"
+              class="px-1 mt-1"
+              @click="store.clearColors(editTheme)"
+            >
+              Reset {{ editTheme }} colors
+            </v-btn>
           </v-expansion-panel-text>
         </v-expansion-panel>
 
@@ -216,14 +326,25 @@
     <template #append>
       <v-divider />
       <div class="pa-4">
+        <div
+          v-if="store.canUndoReset"
+          class="d-flex align-center justify-space-between ga-2"
+          role="status"
+        >
+          <span class="text-body-medium">All settings reset.</span>
+          <v-btn variant="tonal" color="primary" @click="store.undoReset()">
+            Undo
+          </v-btn>
+        </div>
         <v-btn
+          v-else
           block
           variant="tonal"
           color="primary"
           :prepend-icon="mdiRestore"
           @click="store.reset()"
         >
-          Reset to defaults
+          Reset all to defaults
         </v-btn>
       </div>
     </template>
@@ -231,11 +352,12 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useDisplay, useTheme } from 'vuetify'
-import { mdiCheck, mdiClose, mdiRestore } from '@mdi/js'
+import { mdiCheck, mdiClose, mdiEyeOutline, mdiRestore } from '@mdi/js'
 import {
   COLOR_PRESETS as presets,
+  DEFAULT_SETTINGS,
   CONTENT_WIDTHS,
   DENSITIES,
   FIELD_VARIANTS,
@@ -251,16 +373,17 @@ import {
   SPACINGS,
   TABLE_STRIPES,
   THEME_COLORS as colorNames,
-  THEME_MODES,
   VARIANTS,
   type CustomizerSettings,
-  type ThemeColor
+  type ThemeColor,
+  type ThemeName
 } from '@/config/customizer'
 import { capitalize } from '@/composables/string'
 import { useCustomizerStore } from '@/store/reactivity/customizer'
 import ColorSwatch from './ColorSwatch.vue'
 import LivePreview from './LivePreview.vue'
 import OptionChips from './OptionChips.vue'
+import { MODE_OPTIONS as modeOptions } from './modes'
 
 const store = useCustomizerStore()
 const theme = useTheme()
@@ -274,8 +397,31 @@ const set = <K extends keyof CustomizerSettings>(
   value: CustomizerSettings[K]
 ) => store.update(key, value)
 
+const themeNames: ThemeName[] = ['light', 'dark']
+const previewKeys = ['primary', 'accent', 'ink'] as const
+
+// Edit the theme on screen unless the user picks the other one.
+const editTheme = ref<ThemeName>(store.resolvedTheme)
+watch(
+  () => store.resolvedTheme,
+  (value) => (editTheme.value = value)
+)
+
 const currentColor = (name: ThemeColor) =>
-  String(theme.themes.value[store.resolvedTheme].colors[name])
+  String(theme.themes.value[editTheme.value].colors[name])
+
+const themeIsDefault = computed(
+  () =>
+    settings.value.mode === DEFAULT_SETTINGS.mode &&
+    settings.value.preset === DEFAULT_SETTINGS.preset &&
+    !store.customColorCount
+)
+
+// The undo offer is only for the reset just made.
+watch(
+  () => store.panelOpen,
+  (open) => !open && store.forgetReset()
+)
 
 const toOptions = (values: readonly string[]) =>
   values.map((value) => ({
@@ -283,7 +429,6 @@ const toOptions = (values: readonly string[]) =>
     title: capitalize(value).replace('-', ' ')
   }))
 
-const modes = toOptions(THEME_MODES)
 const variants = toOptions(VARIANTS)
 const densities = toOptions(DENSITIES)
 
@@ -342,3 +487,28 @@ const appearanceGroups = [
   }
 ] as const
 </script>
+
+<style scoped>
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 6px;
+}
+
+.preset-dots {
+  display: flex;
+}
+
+.preset-dots span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgb(var(--v-theme-surface));
+  /* Keeps the dark ink dot visible on a dark panel. */
+  box-shadow: inset 0 0 0 1px rgba(var(--v-border-color), 0.25);
+}
+
+.preset-dots span + span {
+  margin-inline-start: -8px;
+}
+</style>
