@@ -134,6 +134,12 @@ export const useCustomizerStore = defineStore('customizer', () => {
         clearColors()
     }
 
+    /** Puts the given settings back to their defaults. */
+    const resetKeys = (keys: (keyof CustomizerSettings)[]) => {
+        const defaults = cloneDefaults()
+        for (const key of keys) update(key, defaults[key])
+    }
+
     /** Mode, color theme and custom colors back to their defaults. */
     const resetTheme = () => {
         setMode(DEFAULT_SETTINGS.mode)
@@ -174,6 +180,7 @@ export const useCustomizerStore = defineStore('customizer', () => {
         clearColor,
         clearColors,
         applyPreset,
+        resetKeys,
         resetTheme,
         reset,
         undoReset,

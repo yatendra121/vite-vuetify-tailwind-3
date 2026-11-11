@@ -121,3 +121,32 @@ html {
     margin: 0;
   }
 }
+
+// Button text case from the customizer (see composables/customizer). The
+// extra attribute makes these outrank the `text-none` utility buttons carry.
+[data-button-case='uppercase'] .v-btn {
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em;
+}
+
+[data-button-case='capitalize'] .v-btn {
+  text-transform: capitalize !important;
+}
+
+// "Keep table header in view" (customizer). The table wrapper and its card
+// clip overflow, which would pin the sticky header inside them. Where tables
+// fit the screen, let it stick to the page instead, just below the app bar.
+// Phones keep sideways scrolling, so the header scrolls away there.
+@media (min-width: 960px) {
+  .v-card:has(.v-data-table__th--sticky) {
+    overflow: clip;
+  }
+
+  .v-table__wrapper:has(.v-data-table__th--sticky) {
+    overflow: visible;
+  }
+
+  .v-data-table__th--sticky {
+    top: var(--v-layout-top, 0px) !important;
+  }
+}

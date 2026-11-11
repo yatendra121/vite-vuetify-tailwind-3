@@ -38,6 +38,31 @@ export const SELECTION_COLORS = [
     'info'
 ] as const
 export const TABLE_STRIPES = ['none', 'even', 'odd'] as const
+export const BUTTON_SIZES = ['small', 'default', 'large'] as const
+export const TEXT_CASES = ['none', 'uppercase', 'capitalize'] as const
+export const WEEK_STARTS = [0, 1] as const // Sunday, Monday
+export const ROWS_PER_PAGE = [10, 25, 50] as const
+export const NOTIFICATION_POSITIONS = [
+    'top end',
+    'top',
+    'top start',
+    'bottom end',
+    'bottom',
+    'bottom start'
+] as const
+export const NOTIFICATION_DURATIONS = [2500, 4000, 6000] as const
+export const NOTIFICATION_VARIANTS = [
+    'elevated',
+    'flat',
+    'tonal',
+    'outlined'
+] as const
+export const TOOLTIP_LOCATIONS = ['top', 'bottom', 'start', 'end'] as const
+export const TOOLTIP_DELAYS = [0, 300, 700] as const
+export const DIALOG_WIDTHS = ['small', 'medium', 'large'] as const
+export const DIALOG_TRANSITIONS = ['scale', 'fade', 'slide'] as const
+export const TAB_ALIGNMENTS = ['start', 'center'] as const
+export const AVATAR_SHAPES = ['circle', 'rounded'] as const
 export const THEME_COLORS = [
     'primary',
     'secondary',
@@ -182,6 +207,39 @@ export const DEFAULT_SETTINGS = {
     menuAnimated: true,
     dialogScrim: true,
 
+    // Forms
+    buttonSize: 'default' as (typeof BUTTON_SIZES)[number],
+    buttonTextCase: 'none' as (typeof TEXT_CASES)[number],
+    fieldClearable: true,
+    fieldPersistentPlaceholder: false,
+    fieldSingleLine: false,
+    fileInputChips: false,
+    fileInputShowSize: false,
+    datePickerFirstDay: 0 as (typeof WEEK_STARTS)[number],
+    datePickerShowWeek: false,
+    datePickerAdjacentMonths: false,
+
+    // Data
+    tableRowsPerPage: 10 as (typeof ROWS_PER_PAGE)[number],
+    tableStickyHeader: false,
+    tableShowCurrentPage: false,
+
+    // Feedback and overlays
+    notificationPosition: 'top end' as (typeof NOTIFICATION_POSITIONS)[number],
+    notificationDuration: 2500 as (typeof NOTIFICATION_DURATIONS)[number],
+    notificationVariant: 'elevated' as (typeof NOTIFICATION_VARIANTS)[number],
+    tooltipLocation: 'top' as (typeof TOOLTIP_LOCATIONS)[number],
+    tooltipDelay: 0 as (typeof TOOLTIP_DELAYS)[number],
+    dialogWidth: 'small' as (typeof DIALOG_WIDTHS)[number],
+    dialogTransition: 'scale' as (typeof DIALOG_TRANSITIONS)[number],
+    progressColor: 'primary' as (typeof SELECTION_COLORS)[number],
+
+    // Navigation
+    tabsGrow: false,
+    tabsAlign: 'start' as (typeof TAB_ALIGNMENTS)[number],
+    tabsColor: 'primary' as (typeof SELECTION_COLORS)[number],
+    avatarShape: 'circle' as (typeof AVATAR_SHAPES)[number],
+
     radius: 4,
     elevation: 1,
     density: 'comfortable' as (typeof DENSITIES)[number],
@@ -230,6 +288,21 @@ const CHOICES: Partial<Record<keyof CustomizerSettings, readonly unknown[]>> = {
     listDensity: DENSITIES,
     tableDensity: DENSITIES,
     tableStripes: TABLE_STRIPES,
+    buttonSize: BUTTON_SIZES,
+    buttonTextCase: TEXT_CASES,
+    datePickerFirstDay: WEEK_STARTS,
+    tableRowsPerPage: ROWS_PER_PAGE,
+    notificationPosition: NOTIFICATION_POSITIONS,
+    notificationDuration: NOTIFICATION_DURATIONS,
+    notificationVariant: NOTIFICATION_VARIANTS,
+    tooltipLocation: TOOLTIP_LOCATIONS,
+    tooltipDelay: TOOLTIP_DELAYS,
+    dialogWidth: DIALOG_WIDTHS,
+    dialogTransition: DIALOG_TRANSITIONS,
+    progressColor: SELECTION_COLORS,
+    tabsAlign: TAB_ALIGNMENTS,
+    tabsColor: SELECTION_COLORS,
+    avatarShape: AVATAR_SHAPES,
     radius: [0, 1, 2, 3, 4],
     elevation: [0, 1, 2, 3, 4],
     density: DENSITIES,
@@ -299,6 +372,21 @@ export const foregroundFor = (background: string) => {
     return onLight >= onDark ? dark : '#FFFFFF'
 }
 
+export const DIALOG_MAX_WIDTH: Record<(typeof DIALOG_WIDTHS)[number], number> = {
+    small: 440,
+    medium: 600,
+    large: 800
+}
+
+const DIALOG_TRANSITION_NAMES: Record<
+    (typeof DIALOG_TRANSITIONS)[number],
+    string
+> = {
+    scale: 'dialog-transition',
+    fade: 'fade-transition',
+    slide: 'dialog-bottom-transition'
+}
+
 const BUTTON_RADIUS = [0, 'sm', 'md', 'lg', 'pill']
 const CARD_RADIUS = [0, 'sm', 'md', 'lg', 'xl']
 const FIELD_RADIUS = [0, 'sm', 'md', 'md', 'lg']
@@ -315,7 +403,10 @@ export const buildComponentDefaults = (
     const fieldBase = {
         variant: settings.fieldVariant,
         density: compact ? 'compact' : 'comfortable',
-        rounded: FIELD_RADIUS[settings.radius]
+        rounded: FIELD_RADIUS[settings.radius],
+        clearable: settings.fieldClearable,
+        persistentPlaceholder: settings.fieldPersistentPlaceholder,
+        singleLine: settings.fieldSingleLine
     }
     const selectBase = {
         ...fieldBase,
@@ -332,7 +423,8 @@ export const buildComponentDefaults = (
             // Without elevation, "elevated" would look the same as "flat".
             elevation: settings.buttonVariant === 'elevated' ? 2 : 0,
             density: compact ? 'comfortable' : 'default',
-            rounded: BUTTON_RADIUS[settings.radius]
+            rounded: BUTTON_RADIUS[settings.radius],
+            size: settings.buttonSize
         },
         VCard: {
             variant: settings.cardVariant,
@@ -343,7 +435,18 @@ export const buildComponentDefaults = (
         },
         VTextField: fieldBase,
         VTextarea: fieldBase,
-        VFileInput: fieldBase,
+        // The file input can't be cleared: it shows the chosen file's name.
+        VFileInput: {
+            ...fieldBase,
+            clearable: false,
+            chips: settings.fileInputChips,
+            showSize: settings.fileInputShowSize
+        },
+        VDatePicker: {
+            firstDayOfWeek: settings.datePickerFirstDay,
+            showWeek: settings.datePickerShowWeek,
+            showAdjacentMonths: settings.datePickerAdjacentMonths
+        },
         VSelect: selectBase,
         VAutocomplete: selectBase,
         VCombobox: selectBase,
@@ -370,13 +473,33 @@ export const buildComponentDefaults = (
         VDataTableServer: {
             density: settings.tableDensity,
             hover: settings.tableHover,
+            sticky: settings.tableStickyHeader,
+            showCurrentPage: settings.tableShowCurrentPage,
             striped:
                 settings.tableStripes === 'none'
                     ? undefined
                     : settings.tableStripes
         },
         VMenu: settings.menuAnimated ? {} : { transition: false },
-        VDialog: { scrim: settings.dialogScrim },
+        VDialog: {
+            scrim: settings.dialogScrim,
+            maxWidth: DIALOG_MAX_WIDTH[settings.dialogWidth],
+            transition: DIALOG_TRANSITION_NAMES[settings.dialogTransition]
+        },
+        VTooltip: {
+            location: settings.tooltipLocation,
+            openDelay: settings.tooltipDelay
+        },
+        VProgressCircular: { color: settings.progressColor },
+        VProgressLinear: { color: settings.progressColor },
+        VTabs: {
+            grow: settings.tabsGrow,
+            alignTabs: settings.tabsAlign,
+            color: settings.tabsColor
+        },
+        VAvatar: {
+            rounded: settings.avatarShape === 'circle' ? 'circle' : 'lg'
+        },
         VRow: {
             density: settings.spacing === 'compact' ? 'compact' : 'default'
         }

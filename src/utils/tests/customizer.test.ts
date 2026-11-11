@@ -137,3 +137,49 @@ describe('contrastRatio', () => {
         expect(contrastRatio('#14633F', '#F5F6F1')).toBeGreaterThan(4.5)
     })
 })
+
+describe('component settings', () => {
+    it('rejects values outside each new list', () => {
+        const result = sanitizeSettings({
+            notificationPosition: 'middle',
+            tableRowsPerPage: 7,
+            datePickerFirstDay: 3,
+            dialogWidth: 'large',
+            tooltipDelay: 300
+        })
+        expect(result.notificationPosition).toBe('top end')
+        expect(result.tableRowsPerPage).toBe(10)
+        expect(result.datePickerFirstDay).toBe(0)
+        expect(result.dialogWidth).toBe('large')
+        expect(result.tooltipDelay).toBe(300)
+    })
+
+    it('turns the settings into component defaults', () => {
+        const defaults = buildComponentDefaults({
+            ...cloneDefaults(),
+            buttonSize: 'large',
+            fieldClearable: false,
+            fileInputChips: true,
+            dialogWidth: 'medium',
+            dialogTransition: 'slide',
+            tooltipLocation: 'bottom',
+            tabsGrow: true,
+            avatarShape: 'rounded',
+            tableStickyHeader: true,
+            datePickerFirstDay: 1
+        })
+        expect(defaults.VBtn).toMatchObject({ size: 'large' })
+        expect(defaults.VTextField).toMatchObject({ clearable: false })
+        // The file input never gets a clear button, whatever the setting.
+        expect(defaults.VFileInput).toMatchObject({ chips: true, clearable: false })
+        expect(defaults.VDialog).toMatchObject({
+            maxWidth: 600,
+            transition: 'dialog-bottom-transition'
+        })
+        expect(defaults.VTooltip).toMatchObject({ location: 'bottom' })
+        expect(defaults.VTabs).toMatchObject({ grow: true })
+        expect(defaults.VAvatar).toMatchObject({ rounded: 'lg' })
+        expect(defaults.VDataTableServer).toMatchObject({ sticky: true })
+        expect(defaults.VDatePicker).toMatchObject({ firstDayOfWeek: 1 })
+    })
+})

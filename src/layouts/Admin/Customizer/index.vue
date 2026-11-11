@@ -26,19 +26,47 @@
       </div>
       <v-divider />
 
-      <div class="pa-4 pb-2">
+      <div class="px-4 pt-3">
+        <v-text-field
+          v-model="search"
+          :prepend-inner-icon="mdiMagnify"
+          placeholder="Search settings"
+          aria-label="Search settings"
+          variant="outlined"
+          density="compact"
+          rounded="lg"
+          clearable
+          single-line
+          hide-details
+        />
+      </div>
+
+      <div v-show="!query" class="pa-4 pb-2">
         <p class="text-body-small font-weight-medium mb-2">Live preview</p>
         <LivePreview />
       </div>
 
+      <p
+        v-if="query && !anyMatch"
+        class="text-body-medium text-medium-emphasis pa-4"
+        role="status"
+      >
+        No settings match “{{ search }}”.
+      </p>
+
       <v-expansion-panels
-        v-model="openPanels"
+        :model-value="query ? shownPanels : openPanels"
+        @update:model-value="!query && (openPanels = $event as string[])"
         multiple
         flat
         variant="accordion"
         bg-color="rgba(0, 0, 0, 0)"
       >
-        <v-expansion-panel value="theme" title="Theme">
+        <v-expansion-panel v-if="showTheme" value="theme">
+          <v-expansion-panel-title>
+            Theme
+            <span v-if="!themeIsDefault" class="changed-dot" aria-label="(changed)" />
+          </v-expansion-panel-title>
           <v-expansion-panel-text>
             <p class="text-body-small font-weight-medium mb-1">Mode</p>
             <v-btn-toggle
@@ -126,7 +154,7 @@
           </v-expansion-panel-text>
         </v-expansion-panel>
 
-        <v-expansion-panel value="colors">
+        <v-expansion-panel v-if="showColors" value="colors">
           <v-expansion-panel-title>
             Colors
             <v-chip
@@ -202,122 +230,68 @@
           </v-expansion-panel-text>
         </v-expansion-panel>
 
-        <v-expansion-panel value="layout" title="Layout">
+        <v-expansion-panel
+          v-for="section in shownSections"
+          :key="section.id"
+          :value="section.id"
+        >
+          <v-expansion-panel-title>
+            {{ section.title }}
+            <span
+              v-if="changedSections.has(section.id)"
+              class="changed-dot"
+              aria-label="(changed)"
+            />
+          </v-expansion-panel-title>
           <v-expansion-panel-text>
-            <OptionChips
-              v-for="group in layoutGroups"
-              :key="group.key"
-              :label="group.label"
-              :model-value="settings[group.key]"
-              :options="group.options"
-              @update:model-value="set(group.key, $event)"
-            />
-            <v-switch
-              :model-value="settings.sidebarFloating"
-              label="Floating sidebar (no edge line)"
-              color="primary"
-              density="compact"
-              hide-details
-              @update:model-value="set('sidebarFloating', !!$event)"
-            />
-          </v-expansion-panel-text>
-        </v-expansion-panel>
-
-        <v-expansion-panel value="variants" title="Variants">
-          <v-expansion-panel-text>
-            <OptionChips
-              v-for="group in variantGroups"
-              :key="group.key"
-              :label="group.label"
-              :model-value="settings[group.key]"
-              :options="group.options"
-              @update:model-value="set(group.key, $event)"
-            />
-          </v-expansion-panel-text>
-        </v-expansion-panel>
-
-        <v-expansion-panel value="components" title="Components">
-          <v-expansion-panel-text>
-            <OptionChips
-              v-for="group in componentGroups"
-              :key="group.key"
-              :label="group.label"
-              :model-value="settings[group.key]"
-              :options="group.options"
-              @update:model-value="set(group.key, $event)"
-            />
-            <v-switch
-              v-for="toggle in componentToggles"
-              :key="toggle.key"
-              :model-value="settings[toggle.key]"
-              :label="toggle.label"
-              color="primary"
-              density="compact"
-              hide-details
-              @update:model-value="set(toggle.key, !!$event)"
-            />
-          </v-expansion-panel-text>
-        </v-expansion-panel>
-
-        <v-expansion-panel value="appearance" title="Appearance">
-          <v-expansion-panel-text>
-            <p class="text-body-small font-weight-medium">Corner radius</p>
-            <v-slider
-              :model-value="settings.radius"
-              :min="0"
-              :max="RADIUS_LEVELS - 1"
-              :step="1"
-              show-ticks="always"
-              color="primary"
-              aria-label="Corner radius"
-              hide-details
-              class="mb-3"
-              @update:model-value="set('radius', $event)"
-            />
-            <p class="text-body-small font-weight-medium">Card shadow</p>
-            <v-slider
-              :model-value="settings.elevation"
-              :min="0"
-              :max="4"
-              :step="1"
-              show-ticks="always"
-              color="primary"
-              aria-label="Card shadow"
-              hide-details
-              class="mb-3"
-              @update:model-value="set('elevation', $event)"
-            />
-            <p class="text-body-small font-weight-medium">
-              Font size ({{ settings.fontSize }}px)
-            </p>
-            <v-slider
-              :model-value="settings.fontSize"
-              :min="FONT_SIZES[0]"
-              :max="FONT_SIZES[FONT_SIZES.length - 1]"
-              :step="1"
-              show-ticks="always"
-              color="primary"
-              aria-label="Font size"
-              hide-details
-              class="mb-3"
-              @update:model-value="set('fontSize', $event as CustomizerSettings['fontSize'])"
-            />
-            <OptionChips
-              v-for="group in appearanceGroups"
-              :key="group.key"
-              :label="group.label"
-              :model-value="settings[group.key]"
-              :options="group.options"
-              @update:model-value="set(group.key, $event)"
-            />
-            <v-switch
-              :model-value="settings.cardBorder"
-              label="Card borders"
-              color="primary"
-              density="compact"
-              hide-details
-              @update:model-value="set('cardBorder', !!$event)"
-            />
+            <template v-for="control in section.controls" :key="control.key">
+              <OptionChips
+                v-if="control.type === 'chips'"
+                :label="control.label"
+                :model-value="settings[control.key]"
+                :options="control.options"
+                @update:model-value="set(control.key, $event)"
+              />
+              <v-switch
+                v-else-if="control.type === 'switch'"
+                :model-value="settings[control.key]"
+                :label="control.label"
+                color="primary"
+                density="compact"
+                hide-details
+                @update:model-value="set(control.key, !!$event)"
+              />
+              <template v-else>
+                <p class="text-body-small font-weight-medium">
+                  {{ control.label }}
+                  <template v-if="control.key === 'fontSize'">
+                    ({{ settings.fontSize }}px)
+                  </template>
+                </p>
+                <v-slider
+                  :model-value="Number(settings[control.key])"
+                  :min="control.min"
+                  :max="control.max"
+                  :step="1"
+                  show-ticks="always"
+                  color="primary"
+                  :aria-label="control.label"
+                  hide-details
+                  class="mb-3"
+                  @update:model-value="set(control.key, $event)"
+                />
+              </template>
+            </template>
+            <v-btn
+              variant="text"
+              size="small"
+              :prepend-icon="mdiRestore"
+              :disabled="!changedSections.has(section.id)"
+              class="px-1 mt-2"
+              @click="store.resetKeys(section.controls.map(({ key }) => key))"
+            >
+              Reset {{ section.title.toLowerCase() }}
+            </v-btn>
           </v-expansion-panel-text>
         </v-expansion-panel>
       </v-expansion-panels>
@@ -354,26 +328,17 @@
 <script lang="ts" setup>
 import { computed, ref, watch } from 'vue'
 import { useDisplay, useTheme } from 'vuetify'
-import { mdiCheck, mdiClose, mdiEyeOutline, mdiRestore } from '@mdi/js'
+import {
+  mdiCheck,
+  mdiClose,
+  mdiEyeOutline,
+  mdiMagnify,
+  mdiRestore
+} from '@mdi/js'
 import {
   COLOR_PRESETS as presets,
   DEFAULT_SETTINGS,
-  CONTENT_WIDTHS,
-  DENSITIES,
-  FIELD_VARIANTS,
-  FONT_SIZES,
-  HEADER_MODES,
-  HEADING_FONTS,
-  NAV_LAYOUTS,
-  RADIUS_LEVELS,
-  SELECTION_COLORS,
-  SIDEBAR_MODES,
-  SIDEBAR_POSITIONS,
-  SIDEBAR_STYLES,
-  SPACINGS,
-  TABLE_STRIPES,
   THEME_COLORS as colorNames,
-  VARIANTS,
   type CustomizerSettings,
   type ThemeColor,
   type ThemeName
@@ -384,18 +349,19 @@ import ColorSwatch from './ColorSwatch.vue'
 import LivePreview from './LivePreview.vue'
 import OptionChips from './OptionChips.vue'
 import { MODE_OPTIONS as modeOptions } from './modes'
+import { controlMatches, matches, SECTIONS } from './sections'
 
 const store = useCustomizerStore()
 const theme = useTheme()
 const { mobile } = useDisplay()
 
 const settings = computed(() => store.settings)
-const openPanels = ref(['theme'])
+const openPanels = ref<string[]>(['theme'])
 
-const set = <K extends keyof CustomizerSettings>(
-  key: K,
-  value: CustomizerSettings[K]
-) => store.update(key, value)
+// Controls take any setting, so the value's type is checked by the store's
+// sanitizing on load rather than here.
+const set = (key: keyof CustomizerSettings, value: unknown) =>
+  store.update(key, value as never)
 
 const themeNames: ThemeName[] = ['light', 'dark']
 const previewKeys = ['primary', 'accent', 'ink'] as const
@@ -417,75 +383,55 @@ const themeIsDefault = computed(
     !store.customColorCount
 )
 
+const changedSections = computed(
+  () =>
+    new Set(
+      SECTIONS.filter(({ controls }) =>
+        controls.some(({ key }) => settings.value[key] !== DEFAULT_SETTINGS[key])
+      ).map(({ id }) => id)
+    )
+)
+
+// Search: show only the sections and controls that match, all opened.
+const search = ref<string | null>('')
+const query = computed(() => (search.value ?? '').trim().toLowerCase())
+
+const showTheme = computed(
+  () =>
+    !query.value ||
+    matches(query.value, 'theme mode light dark system color preset', ...presets.map(({ name }) => name))
+)
+const showColors = computed(
+  () =>
+    !query.value ||
+    matches(query.value, 'colors hex contrast', ...colorNames)
+)
+
+const shownSections = computed(() =>
+  query.value
+    ? SECTIONS.map((section) => ({
+        ...section,
+        controls: matches(query.value, section.title)
+          ? section.controls
+          : section.controls.filter((control) =>
+              controlMatches(query.value, control)
+            )
+      })).filter(({ controls }) => controls.length)
+    : SECTIONS
+)
+
+const shownPanels = computed(() => [
+  ...(showTheme.value ? ['theme'] : []),
+  ...(showColors.value ? ['colors'] : []),
+  ...shownSections.value.map(({ id }) => id)
+])
+const anyMatch = computed(() => shownPanels.value.length > 0)
+
 // The undo offer is only for the reset just made.
 watch(
   () => store.panelOpen,
   (open) => !open && store.forgetReset()
 )
-
-const toOptions = (values: readonly string[]) =>
-  values.map((value) => ({
-    value,
-    title: capitalize(value).replace('-', ' ')
-  }))
-
-const variants = toOptions(VARIANTS)
-const densities = toOptions(DENSITIES)
-
-// The string keys below hold a fixed list of choices, so their templates can
-// loop over them. `as const` keeps each key tied to its setting.
-const layoutGroups = [
-  { key: 'navLayout', label: 'Navigation', options: toOptions(NAV_LAYOUTS) },
-  { key: 'sidebarMode', label: 'Sidebar', options: toOptions(SIDEBAR_MODES) },
-  { key: 'sidebarPosition', label: 'Sidebar position', options: toOptions(SIDEBAR_POSITIONS) },
-  { key: 'sidebarStyle', label: 'Sidebar style', options: toOptions(SIDEBAR_STYLES) },
-  { key: 'header', label: 'Header', options: toOptions(HEADER_MODES) },
-  { key: 'contentWidth', label: 'Content width', options: toOptions(CONTENT_WIDTHS) }
-] as const
-
-const variantGroups = [
-  { key: 'buttonVariant', label: 'Buttons', options: variants },
-  { key: 'cardVariant', label: 'Cards', options: variants },
-  { key: 'fieldVariant', label: 'Text fields', options: toOptions(FIELD_VARIANTS) },
-  {
-    key: 'selectVariant',
-    label: 'Select and autocomplete',
-    options: toOptions(['inherit', ...FIELD_VARIANTS]).map((option) =>
-      option.value === 'inherit' ? { ...option, title: 'Same as text fields' } : option
-    )
-  },
-  { key: 'chipVariant', label: 'Chips', options: variants },
-  { key: 'alertVariant', label: 'Alerts', options: variants }
-] as const
-
-const componentGroups = [
-  {
-    key: 'selectionColor',
-    label: 'Checkbox, radio and switch color',
-    options: toOptions(SELECTION_COLORS)
-  },
-  { key: 'listDensity', label: 'List density', options: densities },
-  { key: 'tableDensity', label: 'Table density', options: densities },
-  { key: 'tableStripes', label: 'Table stripes', options: toOptions(TABLE_STRIPES) }
-] as const
-
-const componentToggles = [
-  { key: 'tableHover', label: 'Highlight table rows on hover' },
-  { key: 'switchInset', label: 'Inset switches' },
-  { key: 'badgeBordered', label: 'Bordered badges' },
-  { key: 'menuAnimated', label: 'Animate menus' },
-  { key: 'dialogScrim', label: 'Dim page behind dialogs' }
-] as const
-
-const appearanceGroups = [
-  { key: 'density', label: 'Density', options: densities },
-  { key: 'spacing', label: 'Page spacing', options: toOptions(SPACINGS) },
-  {
-    key: 'headingFont',
-    label: 'Heading font',
-    options: HEADING_FONTS.map((font) => ({ title: font, value: font }))
-  }
-] as const
 </script>
 
 <style scoped>
@@ -510,5 +456,13 @@ const appearanceGroups = [
 
 .preset-dots span + span {
   margin-inline-start: -8px;
+}
+
+.changed-dot {
+  width: 8px;
+  height: 8px;
+  margin-inline-start: 8px;
+  border-radius: 50%;
+  background: rgb(var(--v-theme-primary));
 }
 </style>

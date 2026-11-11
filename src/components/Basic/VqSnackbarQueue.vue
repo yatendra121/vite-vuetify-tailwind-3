@@ -5,10 +5,11 @@
     @update:model-value="removeItem(item.id)"
     :key="item.id"
     :model-value="i === 0"
-    :timeout="item.color === 'error' ? errorTimeout : timeout"
+    :timeout="item.color === 'error' ? Math.max(errorTimeout, duration) : duration"
     :color="item.color"
+    :variant="customizer.settings.notificationVariant"
     :absolute="absolute"
-    location="top end"
+    :location="customizer.settings.notificationPosition"
     rounded="lg"
     :vertical="vertical"
     :close-on-back="false"
@@ -31,7 +32,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, PropType } from 'vue'
+import { computed, defineComponent, PropType } from 'vue'
 import {
   mdiAlertCircleOutline,
   mdiAlertOutline,
@@ -39,6 +40,7 @@ import {
 } from '@mdi/js'
 import { VSnackbar } from 'vuetify/components'
 import type { MessageItem } from '@/store/reactivity/message'
+import { useCustomizerStore } from '@/store/reactivity/customizer'
 
 export default defineComponent({
   name: 'VqSnackbarQueue',
@@ -51,9 +53,10 @@ export default defineComponent({
       type: Array as PropType<MessageItem[]>,
       required: true
     },
+    /** Overrides the customizer's notification duration when set. */
     timeout: {
       type: Number,
-      default: 50000
+      default: undefined
     },
     // Errors stay longer: they usually need reading and acting on.
     errorTimeout: {
@@ -84,7 +87,13 @@ export default defineComponent({
       error: mdiAlertCircleOutline
     }
 
-    return { removeItem, icons }
+    // Position, duration and style come from the customizer.
+    const customizer = useCustomizerStore()
+    const duration = computed(
+      () => props.timeout ?? customizer.settings.notificationDuration
+    )
+
+    return { removeItem, icons, customizer, duration }
   }
 })
 </script>

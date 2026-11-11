@@ -1,4 +1,4 @@
-import { computed, watchEffect } from 'vue'
+import { watchEffect } from 'vue'
 import { useTheme } from 'vuetify'
 import {
     buildComponentDefaults,
@@ -7,11 +7,19 @@ import {
     type ThemeName
 } from '@/config/customizer'
 import { useCustomizerStore } from '@/store/reactivity/customizer'
+import vuetify from '@/plugins/vuetify'
+
+// What createVuetify built from the md3 blueprint and plugins/vuetify, read
+// before the customizer replaces it.
+const baseDefaults = vuetify.defaults.value as Record<
+    string,
+    Record<string, unknown>
+>
 
 /**
  * Applies the customizer settings to the running app: colors and the heading
- * font through Vuetify's theme, component looks through the returned defaults.
- * Call once, from the root view.
+ * font through Vuetify's theme, component looks through Vuetify's global
+ * defaults. Call once, from the root view.
  */
 export function useApplyCustomizer() {
     const store = useCustomizerStore()
@@ -54,6 +62,13 @@ export function useApplyCustomizer() {
         document.documentElement.style.fontSize = `${store.settings.fontSize}px`
     })
 
+    // A `class` default would be dropped by any button with its own class,
+    // so text case is a CSS rule keyed off this attribute (styles/index.scss).
+    watchEffect(() => {
+        document.documentElement.dataset.buttonCase =
+            store.settings.buttonTextCase
+    })
+
     // Phone browsers tint their toolbar with this.
     const themeColorMeta =
         document.querySelector<HTMLMetaElement>('meta[name="theme-color"]') ??
@@ -68,5 +83,21 @@ export function useApplyCustomizer() {
         )
     })
 
-    return computed(() => buildComponentDefaults(store.settings))
+    // Global rather than a <v-defaults-provider>: menus and dialogs reset
+    // their content to the global defaults, so a provider never reached the
+    // date picker, confirm dialogs or anything else inside them.
+    watchEffect(() => {
+        const custom = buildComponentDefaults(store.settings)
+        const merged: Record<string, Record<string, unknown>> = {}
+        for (const name of new Set([
+            ...Object.keys(baseDefaults),
+            ...Object.keys(custom)
+        ])) {
+            merged[name] = {
+                ...baseDefaults[name],
+                ...(custom[name] as Record<string, unknown>)
+            }
+        }
+        vuetify.defaults.value = merged
+    })
 }

@@ -18,7 +18,12 @@
       </div>
     </vq-table-filter>
     <v-divider />
-    <VqDataTable :headers="headers" :id="id" action="product">
+    <VqDataTable
+      :headers="headers"
+      :id="id"
+      action="product"
+      :items-per-page="customizer.settings.tableRowsPerPage"
+    >
       <template #item="{ item, index }">
           <tr>
             <VqSerialNo :index="index + 1" />
@@ -57,10 +62,13 @@
 
 <script lang="ts" setup>
 import { mdiMagnify, mdiPlus } from '@mdi/js'
+import { useCustomizerStore } from '@/store/reactivity/customizer'
 import { collectVqHeaders, useVqDataTable } from '@qnx/vuetify'
 import type { Product } from '@/types/product'
 const id = 'product_list'
 
+// Read when the table opens; its footer can still change it.
+const customizer = useCustomizerStore()
 const VqDataTable = useVqDataTable<Product>()
 const headers = collectVqHeaders([
   { title: 'Name', key: 'name' },

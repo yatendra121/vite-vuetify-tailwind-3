@@ -11,7 +11,6 @@
       height="2"
       aria-label="Loading page"
     />
-    <v-defaults-provider :defaults="customizerDefaults">
     <admin-app>
       <router-view :key="$route.path" v-slot="{ Component, route }">
         <v-fade-transition mode="out-in" appear>
@@ -28,7 +27,6 @@
         </v-fade-transition>
       </router-view>
     </admin-app>
-    </v-defaults-provider>
   </v-app>
 </template>
 <script lang="ts">
@@ -77,7 +75,7 @@ export default defineComponent({
     // Charts and overlays read the global theme, not the one on <v-app>.
     const vuetifyTheme = useTheme()
     watch(theme, (value) => vuetifyTheme.change(value), { immediate: true })
-    const customizerDefaults = useApplyCustomizer()
+    useApplyCustomizer()
 
     // Navigation redirection
     const route = useRoute()
@@ -145,7 +143,7 @@ export default defineComponent({
       }, 100)
     })
 
-    return { theme, customizerDefaults, routeLoading }
+    return { theme, routeLoading }
   }
 })
 </script>

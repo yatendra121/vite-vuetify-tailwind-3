@@ -30,7 +30,12 @@
       </div>
     </vq-table-filter>
     <v-divider />
-    <VqDataTable :headers="headers" :id="id" action="user">
+    <VqDataTable
+      :headers="headers"
+      :id="id"
+      action="user"
+      :items-per-page="customizer.settings.tableRowsPerPage"
+    >
       <template #item="{ item, index }">
           <tr>
             <VqSerialNo :index="index + 1" />
@@ -70,6 +75,7 @@
 
 <script lang="ts" setup>
 import { mdiMagnify, mdiPlus } from '@mdi/js'
+import { useCustomizerStore } from '@/store/reactivity/customizer'
 import { useVqDataTable, VqSerialNo, collectVqHeaders } from '@qnx/vuetify'
 import { useDateRepository } from '@/composables/date'
 import { useStringRepository } from '@/composables/string'
@@ -79,6 +85,8 @@ import VqDatatableItemChangeStatus from '@/components/Vuetify/VqDatatableItemCha
 import type { User } from '@/types'
 
 const id = 'user_data_table'
+// Read when the table opens; its footer can still change it.
+const customizer = useCustomizerStore()
 const VqDataTable = useVqDataTable<User>()
 const headers = collectVqHeaders([
   { title: 'Name', key: 'name' },

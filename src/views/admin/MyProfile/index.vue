@@ -28,7 +28,7 @@
       </div>
     </div>
     <v-divider />
-    <v-tabs v-model="tab" color="primary">
+    <v-tabs v-model="tab">
       <v-tab :value="1">Update Profile</v-tab>
       <v-tab :value="2">Settings</v-tab>
     </v-tabs>

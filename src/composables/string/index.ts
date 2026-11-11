@@ -1,6 +1,6 @@
 /** `hELLO wORLD` becomes `Hello world`. */
-export const capitalize = (value: string) =>
-    value.charAt(0).toUpperCase() + value.slice(1).toLowerCase()
+export const capitalize = (value?: string | null) =>
+    (value ?? '').charAt(0).toUpperCase() + (value ?? '').slice(1).toLowerCase()
 
 export const getInitials = (name?: string | null) =>
     (name ?? '')

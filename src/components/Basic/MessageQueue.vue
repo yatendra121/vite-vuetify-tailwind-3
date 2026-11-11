@@ -1,7 +1,6 @@
 <template>
   <VqSnackbarQueue
     @remove="removeMessage"
-    :timeout="2500"
     :items="items"
   ></VqSnackbarQueue>
 </template>
