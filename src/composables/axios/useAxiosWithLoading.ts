@@ -1,21 +1,13 @@
-import { useAxios } from '@qnx/composables/axios'
+import { useAxios } from '@qnx/composables'
 import { syncRefLoading } from '../loading'
-import type { RawAxiosRequestConfig } from 'axios'
+import type { UseAxiosOptions } from '@qnx/composables'
 import type { ApiSuccessResponseValue } from '@qnx/composables'
 
-export function useAxiosWithLoading<T>(
-    url: string,
-    args: RawAxiosRequestConfig
-) {
-    const { response, loading, cancel } = useAxios<ApiSuccessResponseValue<T>>(
-        url,
-        args
-    )
+export function useAxiosWithLoading<T>(url: string, args: UseAxiosOptions) {
+    // useAxios aborts the request itself when the page is left before it answers.
+    const { data, isLoading } = useAxios<ApiSuccessResponseValue<T>>(url, args)
 
-    syncRefLoading(loading)
+    syncRefLoading(isLoading)
 
-    const cancelLoading = () => {
-        if (loading.value) cancel()
-    }
-    return { response, cancelLoading }
+    return { response: data }
 }

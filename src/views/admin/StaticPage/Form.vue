@@ -5,8 +5,8 @@
     method="PUT"
     :initial-values="initialValues"
     :validation-schema="schema"
-    @submited-success="useFormSuccess"
-    @submited-error="useFormError"
+    @success="useFormSuccess"
+    @error="useFormError"
   >
     <div class="pa-4 pa-md-6">
       <v-row>
@@ -15,7 +15,8 @@
         </v-col>
 
         <v-col cols="12">
-          <vq-text-editor :is-dark="isDark" name="description" />
+          <!-- Follows the light or dark theme by itself. -->
+          <vq-text-editor name="description" />
         </v-col>
         <v-col cols="12" class="d-flex justify-end">
             <vq-submit-btn></vq-submit-btn>
@@ -27,11 +28,10 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, computed } from 'vue'
+import { defineComponent } from 'vue'
 import * as yup from 'yup'
 import { useRoute } from 'vue-router'
 import { useFormSuccess, useFormError } from '@/composables/formResponse'
-import { useAppStore } from '@/store/reactivity/app'
 
 import type { PropType } from 'vue'
 import type { InitialValues } from '@/types'
@@ -44,8 +44,6 @@ export default defineComponent({
     }
   },
   setup() {
-    const appStore = useAppStore()
-
     const schema = yup.object({
       title: yup.string().required().max(50).label('Title'),
       description: yup.string().required().max(5000).label('Name')
@@ -57,8 +55,7 @@ export default defineComponent({
       schema,
       route,
       useFormSuccess,
-      useFormError,
-      isDark: computed(() => appStore.theme === 'dark')
+      useFormError
     }
   }
 })

@@ -100,9 +100,9 @@ const useFormClientError = (data: unknown) => {
       action="test"
       method="POST"
       :validation-schema="validationSchema"
-      @submited-success="useFormSuccess"
-      @submited-error="useFormError"
-      @submited-client-error="useFormClientError"
+      @success="useFormSuccess"
+      @error="useFormError"
+      @invalid="useFormClientError"
     >
       <template #default>
         <div class="pa-4 pt-0">

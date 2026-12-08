@@ -64,9 +64,9 @@ export default defineComponent({
     :method="method"
     :values-schema="valuesSchema"
     :initial-values="initialValues"
-    @submited-success="useFormSuccess"
-    @submited-error="useFormError"
-    @submited-client-error="useFormClientError"
+    @success="useFormSuccess"
+    @error="useFormError"
+    @invalid="useFormClientError"
   >
     <template #default>
       <div class="pa-4 pa-md-6">

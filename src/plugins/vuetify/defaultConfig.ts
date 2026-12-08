@@ -25,6 +25,13 @@ const config: VuetifyOptions['defaults'] = {
     VTextarea: { ...fieldDefaults, rows: 3 },
     VAutocomplete: fieldDefaults,
     VFileInput: { ...fieldDefaults, clearable: false },
+    // VqDatePicker renders this one; it passes its own density to the field.
+    // An icon inside keeps it aligned with the fields around it.
+    VDateInput: {
+        ...fieldDefaults,
+        prependIcon: '',
+        prependInnerIcon: '$calendar'
+    },
     VTooltip: {
         transition: 'scroll-y-reverse-transition',
         location: 'top'

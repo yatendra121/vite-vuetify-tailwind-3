@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { useAxiosWithLoading } from '@/composables/axios'
-import { defineAsyncComponent, onBeforeUnmount, ref, reactive } from 'vue'
+import { defineAsyncComponent, ref, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 
 //types
@@ -17,7 +17,7 @@ const UserForm = defineAsyncComponent(
 const route = useRoute()
 const valuesSchema = reactive({ roleUsers: 'roleUsers.*.role.id' })
 
-const { response, cancelLoading } = useAxiosWithLoading<UserWithRole>(
+const { response } = useAxiosWithLoading<UserWithRole>(
   `user/${route.params.id}`,
   {
     method: 'GET'
@@ -25,7 +25,6 @@ const { response, cancelLoading } = useAxiosWithLoading<UserWithRole>(
 )
 const id = 'user_form'
 
-onBeforeUnmount(() => cancelLoading())
 </script>
 <template>
   <title-layout>

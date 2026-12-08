@@ -62,9 +62,9 @@ export default defineComponent({
     :values-schema="valuesSchema"
     :initial-values="initialValues"
     :form-data="true"
-    @submited-success="useFormSuccess"
-    @submited-error="useFormError"
-    @submited-client-error="useFormClientError"
+    @success="useFormSuccess"
+    @error="useFormError"
+    @invalid="useFormClientError"
   >
     <template #default>
       <div class="pa-4 pa-md-6">
@@ -73,9 +73,10 @@ export default defineComponent({
             <VqTextField name="name" label="Name" placeholder="Name" />
           </v-col>
           <v-col cols="12" sm="6">
+            <!-- Sent as images[file][n], the key the API has always received. -->
             <VqFileInput
               multiple
-              name="images"
+              name="images[file]"
               label="Category Image"
               placeholder="Category Image"
             />

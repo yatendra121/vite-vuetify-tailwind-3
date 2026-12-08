@@ -13,9 +13,9 @@
       method="POST"
       :validation-schema="schema"
       :initial-values="initialValues"
-      @submited-success="useFormSuccess"
-      @submited-error="useFormError"
-      @submited-client-error="useFormClientError"
+      @success="useFormSuccess"
+      @error="useFormError"
+      @invalid="useFormClientError"
     >
       <template #default>
         <vq-text-field

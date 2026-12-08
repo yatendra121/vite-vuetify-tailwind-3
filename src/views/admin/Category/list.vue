@@ -18,7 +18,7 @@
       </div>
     </vq-table-filter>
     <v-divider />
-    <VqDataTable :headers="headers" :id="id" action="category">
+    <VqDataTable :headers="headers" :id="id" action="category" :sort-by="sortBy">
       <template #item="{ item, index }">
           <tr>
             <VqSerialNo :index="index + 1" />
@@ -58,6 +58,8 @@ const id = 'category_list'
 
 const VqDataTable = useVqDataTable<Category>()
 
+// Sorted by name until a header is clicked, as before @qnx/vuetify 1.0.
+const sortBy = [{ key: 'name', order: 'asc' as const }]
 const headers = collectVqHeaders([
   { title: 'Name', key: 'name' },
   { title: 'Status', sortable: false, key: 'status' },

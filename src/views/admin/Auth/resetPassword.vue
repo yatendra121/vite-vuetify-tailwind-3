@@ -13,8 +13,8 @@
       method="POST"
       :validation-schema="schema"
       :initial-values="initialValues"
-      @submited-success="useFormSuccess"
-      @submited-error="useFormError"
+      @success="useFormSuccess"
+      @error="useFormError"
     >
       <vq-text-field
         :clearable="false"

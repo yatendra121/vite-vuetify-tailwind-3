@@ -10,7 +10,7 @@ describe('ApiResponse', () => {
             errors: { error: ['test error'] },
             error: 'test error',
             message: 'test message',
-            serverError: 'test serverError'
+            serverError: { message: 'test serverError' }
         })
     })
     test('getData should return the data property', () => {

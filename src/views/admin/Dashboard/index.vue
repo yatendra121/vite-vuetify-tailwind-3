@@ -12,7 +12,7 @@ import chart from '@/assets/images/cards/chart-success.png'
 import card from '@/assets/images/cards/credit-card-primary.png'
 import paypal from '@/assets/images/cards/paypal-error.png'
 import wallet from '@/assets/images/cards/wallet-info.png'
-import { useAsyncAxios } from '@qnx/composables/axios'
+import { useAsyncAxios } from '@qnx/composables'
 import { reactive } from 'vue'
 
 const countValues = reactive({
@@ -20,7 +20,7 @@ const countValues = reactive({
   product: 0
 })
 
-useAsyncAxios(`user/dashboard-count`, {
+useAsyncAxios<{ data: { user: number; product: number } }>(`user/dashboard-count`, {
   method: 'GET'
 }).then((res) => {
   countValues.user = res.data.user

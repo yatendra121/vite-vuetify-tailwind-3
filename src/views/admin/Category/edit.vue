@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { useAxiosWithLoading } from '@/composables/axios'
-import { defineAsyncComponent, onBeforeUnmount } from 'vue'
+import { defineAsyncComponent } from 'vue'
 import { useRoute } from 'vue-router'
 
 //types
@@ -13,7 +13,7 @@ const CategoryForm = defineAsyncComponent(
 
 const route = useRoute()
 
-const { response, cancelLoading } = useAxiosWithLoading<CategoryWithImage>(
+const { response } = useAxiosWithLoading<CategoryWithImage>(
   `category/${route.params.id}`,
   {
     method: 'GET'
@@ -22,7 +22,6 @@ const { response, cancelLoading } = useAxiosWithLoading<CategoryWithImage>(
 
 const id = 'category_form'
 
-onBeforeUnmount(() => cancelLoading())
 </script>
 <template>
   <title-layout>

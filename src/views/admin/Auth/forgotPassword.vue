@@ -12,8 +12,8 @@
       action="forgot-password"
       method="POST"
       :validation-schema="schema"
-      @submited-success="useFormSuccess"
-      @submited-error="useFormError"
+      @success="useFormSuccess"
+      @error="useFormError"
     >
       <vq-text-field
         v-model="email"

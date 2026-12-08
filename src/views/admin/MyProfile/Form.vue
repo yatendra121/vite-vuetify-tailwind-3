@@ -57,9 +57,9 @@ export default defineComponent({
     :form-data="true"
     :validation-schema="validationSchema"
     :initial-values="initialValues"
-    @submited-success="useFormSuccessOnlyMessage"
-    @submited-error="useFormError"
-    @submited-client-error="useFormClientError"
+    @success="useFormSuccessOnlyMessage"
+    @error="useFormError"
+    @invalid="useFormClientError"
   >
     <template #default>
       <div class="pa-4 pa-md-6">

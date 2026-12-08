@@ -30,7 +30,9 @@ export const useFormError = (response: ApiResponse<unknown>) => {
     const errorDefaultMessage =
         'Your input is not valid. Please check the form.'
 
-    const message = response.getMessage() ?? errorDefaultMessage
+    // An error body carries its message in `message` or, from @qnx/response, `error`.
+    const message =
+        response.getMessage() ?? response.getError() ?? errorDefaultMessage
     useMessage.error(message)
 }
 export const useFormClientError: InvalidSubmissionHandler = () => {

@@ -30,7 +30,7 @@
       </div>
     </vq-table-filter>
     <v-divider />
-    <VqDataTable :headers="headers" :id="id" action="user">
+    <VqDataTable :headers="headers" :id="id" action="user" :sort-by="sortBy">
       <template #item="{ item, index }">
           <tr>
             <VqSerialNo :index="index + 1" />
@@ -75,6 +75,8 @@ const id = 'user_data_table'
 
 const VqDataTable = useVqDataTable<User>()
 
+// Sorted by name until a header is clicked, as before @qnx/vuetify 1.0.
+const sortBy = [{ key: 'name', order: 'asc' as const }]
 const headers = collectVqHeaders([
   { title: 'Name', key: 'name' },
   { title: 'Email', key: 'email' },

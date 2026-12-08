@@ -44,7 +44,7 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, onBeforeUnmount, defineAsyncComponent, ref } from 'vue'
+import { computed, defineAsyncComponent, ref } from 'vue'
 import { mdiCogOutline } from '@mdi/js'
 import { useAxiosWithLoading } from '@/composables/axios'
 import type { User } from '@/types'
@@ -69,11 +69,10 @@ const initials = computed(() =>
     .join('')
 )
 
-const { response, cancelLoading } = useAxiosWithLoading<User>(
+const { response } = useAxiosWithLoading<User>(
   'my-profile/show',
   {
     method: 'GET'
   }
 )
-onBeforeUnmount(() => cancelLoading())
 </script>

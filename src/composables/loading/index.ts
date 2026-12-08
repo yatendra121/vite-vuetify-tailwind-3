@@ -3,8 +3,9 @@ import { syncRef } from '@vueuse/core'
 import { toRefs } from 'vue'
 import type { Ref } from 'vue'
 
-export const syncRefLoading = (refValue: Ref<boolean>) => {
+/** Shows the app's loading bar while `refValue` is true. Only reads `refValue`. */
+export const syncRefLoading = (refValue: Readonly<Ref<boolean>>) => {
     const appStore = useAppStore()
     const { loading } = toRefs(appStore)
-    syncRef(refValue, loading)
+    syncRef(refValue, loading, { direction: 'ltr' })
 }
