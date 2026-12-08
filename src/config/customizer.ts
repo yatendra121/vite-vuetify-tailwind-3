@@ -435,6 +435,8 @@ export const buildComponentDefaults = (
         },
         VTextField: fieldBase,
         VTextarea: fieldBase,
+        // VqDatePicker's field.
+        VDateInput: fieldBase,
         // The file input can't be cleared: it shows the chosen file's name.
         VFileInput: {
             ...fieldBase,
@@ -470,6 +472,8 @@ export const buildComponentDefaults = (
             density: settings.tableDensity,
             hover: settings.tableHover
         },
+        // The rows-per-page select is too narrow to also hold a clear button.
+        VDataTableFooter: { VSelect: { clearable: false } },
         VDataTableServer: {
             density: settings.tableDensity,
             hover: settings.tableHover,

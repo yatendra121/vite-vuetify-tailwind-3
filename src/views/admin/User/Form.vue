@@ -65,9 +65,9 @@ export default defineComponent({
     :validation-schema="validationSchema"
     :values-schema="valuesSchema"
     :initial-values="initialValues"
-    @submited-success="useFormSuccess"
-    @submited-error="useFormError"
-    @submited-client-error="useFormClientError"
+    @success="useFormSuccess"
+    @error="useFormError"
+    @invalid="useFormClientError"
   >
     <template #default>
       <FormSection title="Personal details" description="Who this person is and how to reach them.">

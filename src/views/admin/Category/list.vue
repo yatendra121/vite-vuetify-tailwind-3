@@ -23,6 +23,7 @@
       :id="id"
       action="category"
       :items-per-page="customizer.settings.tableRowsPerPage"
+      :sort-by="sortBy"
     >
       <template #item="{ item, index }">
           <tr>
@@ -69,6 +70,8 @@ const id = 'category_list'
 const customizer = useCustomizerStore()
 const VqDataTable = useVqDataTable<Category>()
 
+// Sorted by name until a header is clicked, as before @qnx/vuetify 1.0.
+const sortBy = [{ key: 'name', order: 'asc' as const }]
 const headers = collectVqHeaders([
   { title: 'Name', key: 'name' },
   { title: 'Status', sortable: false, key: 'status' },

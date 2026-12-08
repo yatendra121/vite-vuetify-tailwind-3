@@ -70,9 +70,9 @@ export default defineComponent({
     :values-schema="valuesSchema"
     :initial-values="formValues"
     :form-data="true"
-    @submited-success="useFormSuccess"
-    @submited-error="useFormError"
-    @submited-client-error="useFormClientError"
+    @success="useFormSuccess"
+    @error="useFormError"
+    @invalid="useFormClientError"
   >
     <template #default>
       <FormSection title="Details" description="What this product is and where it's listed.">
@@ -107,9 +107,10 @@ export default defineComponent({
       <v-divider />
       <FormSection title="Images" description="Add one or more images for this product.">
         <v-col cols="12">
+          <!-- Sent as images[file][n], the key the API has always received. -->
           <VqFileInput
             multiple
-            name="images"
+            name="images[file]"
             label="Product Image"
             placeholder="Product Image"
           />

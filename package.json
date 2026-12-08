@@ -19,8 +19,8 @@
     "test:e2e:report": "playwright show-report"
   },
   "dependencies": {
-    "@qnx/composables": "^0.8.1",
-    "@qnx/vuetify": "^0.8.5",
+    "@qnx/composables": "1.0.0-beta.2",
+    "@qnx/vuetify": "1.0.0-beta.0",
     "@tinymce/tinymce-vue": "6.3.0",
     "@vee-validate/yup": "^4.15.1",
     "apexcharts": "^8.7.0",
@@ -39,7 +39,6 @@
     "@eslint/js": "^10.0.1",
     "@mdi/js": "^7.4.47",
     "@playwright/test": "^1.64.1",
-    "@qnx/client": "^0.8.10",
     "@types/js-cookie": "^3.0.6",
     "@types/node": "^26.6.6",
     "@typescript-eslint/eslint-plugin": "^8.72.1",

@@ -1,11 +1,10 @@
 import { defineComponent, inject, PropType, Ref, ref } from 'vue'
 import { VSwitch } from 'vuetify/components'
-import { useAsyncAxios } from '@qnx/composables/axios'
+import { isAxiosError } from 'axios'
+import { ApiResponse, readErrorResponse, useAsyncAxios } from '@qnx/composables'
+import type { ApiResponseValue } from '@qnx/composables'
 import { useMessage } from '@/composables/message'
-
-import { ApiResponse, ApiResponseValue } from '@qnx/composables'
-import { updateItemValue } from '@qnx/vuetify'
-import type { AxiosError } from 'axios'
+import { useVqListControls } from '@qnx/vuetify'
 
 //types
 type Value = 'active' | 'inactive'
@@ -46,25 +45,28 @@ const VqDatatableItemChangeStatus = defineComponent({
     const updateValue = (value: Value | null) => {
       if (!value) return
       loading.value = true
-      useAsyncAxios<ApiResponseValue<{ status: string }>>(
+      useAsyncAxios<ApiResponseValue<{ status: Value }>>(
         `${props.action}/${props.itemId}`,
         {
           method: props.method
         }
       )
         .then((res) => {
-          const apiRes = new ApiResponse<{ status: string }>(res)
+          const apiRes = new ApiResponse<{ status: Value }>(res)
           useMessage.success(apiRes.getMessage() || 'Status updated.')
-          updateItemValue(tableId.value, props.itemId, apiRes.getData())
+          // The response holds only the new status: set it on the row, keeping the rest.
+          useVqListControls(tableId.value).updateItem(
+            props.itemId,
+            'status',
+            apiRes.getData()?.status ?? value
+          )
         })
-        .catch((error: AxiosError<{ message?: string }>) => {
+        .catch((error: unknown) => {
           // Other failures are already reported by the axios interceptor.
-          if (
-            error.response?.status === 400 ||
-            error.response?.status === 422
-          ) {
+          const status = isAxiosError(error) ? error.response?.status : undefined
+          if (status === 400 || status === 422) {
             useMessage.error(
-              error.response.data?.message ??
+              readErrorResponse(error).data?.message ??
                 'Could not update the status. Please try again.'
             )
           }

@@ -41,6 +41,12 @@ const config: VuetifyOptions['defaults'] = {
         prependIcon: '',
         prependInnerIcon: '$file'
     },
+    // VqDatePicker renders this one; it passes its own density to the field.
+    VDateInput: {
+        ...fieldDefaults,
+        prependIcon: '',
+        prependInnerIcon: '$calendar'
+    },
     VTooltip: {
         transition: 'scroll-y-reverse-transition',
         location: 'top'

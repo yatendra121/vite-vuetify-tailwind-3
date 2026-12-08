@@ -1,5 +1,6 @@
 <template>
   <vq-text-field
+    :name="name"
     :type="visible ? 'text' : 'password'"
     :clearable="false"
     autocomplete="current-password"
@@ -20,6 +21,8 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
 import { mdiEyeOffOutline, mdiEyeOutline } from '@mdi/js'
+
+defineProps<{ name: string }>()
 
 const visible = ref(false)
 </script>

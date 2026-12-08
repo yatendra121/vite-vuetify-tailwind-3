@@ -105,9 +105,9 @@ const validationSchema = yup.object({
       action="test"
       method="POST"
       :validation-schema="validationSchema"
-      @submited-success="useFormSuccessOnlyMessage"
-      @submited-error="useFormError"
-      @submited-client-error="useFormClientError"
+      @success="useFormSuccessOnlyMessage"
+      @error="useFormError"
+      @invalid="useFormClientError"
     >
       <template #default>
         <div class="pa-4 pt-0">

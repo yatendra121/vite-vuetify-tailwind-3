@@ -23,6 +23,7 @@
       :id="id"
       action="product"
       :items-per-page="customizer.settings.tableRowsPerPage"
+      :sort-by="sortBy"
     >
       <template #item="{ item, index }">
           <tr>
@@ -70,6 +71,8 @@ const id = 'product_list'
 // Read when the table opens; its footer can still change it.
 const customizer = useCustomizerStore()
 const VqDataTable = useVqDataTable<Product>()
+// Sorted by name until a header is clicked, as before @qnx/vuetify 1.0.
+const sortBy = [{ key: 'name', order: 'asc' as const }]
 const headers = collectVqHeaders([
   { title: 'Name', key: 'name' },
   { title: 'Price', key: 'price' },

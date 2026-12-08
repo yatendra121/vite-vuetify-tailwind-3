@@ -53,9 +53,9 @@ export default defineComponent({
     :form-data="true"
     :validation-schema="validationSchema"
     :initial-values="initialValues"
-    @submited-success="onSaved"
-    @submited-error="useFormError"
-    @submited-client-error="useFormClientError"
+    @success="onSaved"
+    @error="useFormError"
+    @invalid="useFormClientError"
   >
     <template #default>
       <FormSection title="Personal details" description="Shown across the app and used to contact you.">

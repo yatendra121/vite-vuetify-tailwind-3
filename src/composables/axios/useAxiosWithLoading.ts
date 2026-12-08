@@ -1,26 +1,18 @@
-import { useAxios } from '@qnx/composables/axios'
-import { computed, onBeforeUnmount } from 'vue'
+import { useAxios } from '@qnx/composables'
+import { computed } from 'vue'
 import { syncRefLoading } from '../loading'
-import type { RawAxiosRequestConfig } from 'axios'
+import type { UseAxiosOptions } from '@qnx/composables'
 import type { ApiSuccessResponseValue } from '@qnx/composables'
 
-export function useAxiosWithLoading<T>(
-    url: string,
-    args: RawAxiosRequestConfig
-) {
-    const { response, loading, finished, canceled, cancel } = useAxios<
+export function useAxiosWithLoading<T>(url: string, args: UseAxiosOptions) {
+    // useAxios aborts the request itself when the page is left before it answers.
+    const { data, isLoading, error, errorData } = useAxios<
         ApiSuccessResponseValue<T>
     >(url, args)
 
-    syncRefLoading(loading)
+    syncRefLoading(isLoading)
 
-    // A page left before its data arrives has no use for the response.
-    onBeforeUnmount(() => {
-        if (loading.value) cancel()
-    })
-    const failed = computed(
-        () => finished.value && !response.value && !canceled.value
-    )
+    const failed = computed(() => !!error.value || !!errorData.value)
 
-    return { response, loading, failed }
+    return { response: data, loading: isLoading, failed }
 }

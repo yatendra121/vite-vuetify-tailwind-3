@@ -2,13 +2,13 @@ import { defineComponent, inject, PropType, ref, Ref, toRefs } from 'vue'
 import { VBtn, VTooltip } from 'vuetify/components'
 import { ConfirmState, useConfirmStore } from '@/store/reactivity/confirm'
 
-import { useAsyncAxios } from '@qnx/composables/axios'
+import { isAxiosError } from 'axios'
+import { ApiSuccessResponse, readErrorResponse, useAsyncAxios } from '@qnx/composables'
+import type { ApiSuccessResponseValue } from '@qnx/composables'
 import { useMessage } from '@/composables/message'
-import { ApiSuccessResponse, ApiSuccessResponseValue } from '@qnx/composables'
 
-import { updateItemValue, deleteItemValue } from '@qnx/vuetify'
+import { useVqListControls } from '@qnx/vuetify'
 import { mdiDeleteOutline } from '@mdi/js'
-import type { AxiosError } from 'axios'
 
 type ActionMethod = 'PUT' | 'DELETE'
 const VqDatatableItemAction = defineComponent({
@@ -55,26 +55,22 @@ const VqDatatableItemAction = defineComponent({
         method: props.method,
         id: props.itemId
       })
-        .then((res: ApiSuccessResponseValue<{ status: string }>) => {
-          const apiRes = new ApiSuccessResponse<{ status: string }>(res)
+        .then((res) => {
+          const apiRes = new ApiSuccessResponse(res)
+          const list = useVqListControls(tableId.value)
 
           confirmStore.close()
           useMessage.success(apiRes.getMessage() || 'Record deleted.')
-          if (props.method === 'PUT')
-            updateItemValue(tableId.value, props.itemId, apiRes.getData())
-          else if (props.method === 'DELETE') {
-            deleteItemValue(tableId.value, props.itemId)
-          }
+          if (props.method === 'PUT') list.updateItem(props.itemId, apiRes.getData())
+          else if (props.method === 'DELETE') list.removeItem(props.itemId)
         })
-        .catch((error: AxiosError<{ message?: string }>) => {
+        .catch((error: unknown) => {
           confirmStore.close()
           // Other failures are already reported by the axios interceptor.
-          if (
-            error.response?.status === 400 ||
-            error.response?.status === 422
-          ) {
+          const status = isAxiosError(error) ? error.response?.status : undefined
+          if (status === 400 || status === 422) {
             useMessage.error(
-              error.response.data?.message ??
+              readErrorResponse(error).data?.message ??
                 'Could not complete this action. Please try again.'
             )
           }
@@ -126,5 +122,5 @@ const executeConfirmAction = ({
   method: string
   id: string
 }) => {
-  return useAsyncAxios(`${url}/${id}`, { method })
+  return useAsyncAxios<ApiSuccessResponseValue>(`${url}/${id}`, { method })
 }

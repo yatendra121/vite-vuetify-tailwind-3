@@ -11,11 +11,11 @@ importers:
   .:
     dependencies:
       '@qnx/composables':
-        specifier: ^0.8.1
-        version: 0.8.1(axios@1.21.0(debug@4.4.3))(vue@3.5.44(typescript@7.0.2))
+        specifier: 1.0.0-beta.2
+        version: 1.0.0-beta.2(axios@1.21.0(debug@4.4.3))(vue@3.5.44(typescript@7.0.2))
       '@qnx/vuetify':
-        specifier: ^0.8.5
-        version: 0.8.5(@mdi/js@7.4.47)(@qnx/composables@0.8.1(axios@1.21.0(debug@4.4.3))(vue@3.5.44(typescript@7.0.2)))(@tinymce/tinymce-vue@6.3.0(vue@3.5.44(typescript@7.0.2)))(axios@1.21.0(debug@4.4.3))(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vue@3.5.44(typescript@7.0.2)))(vee-validate@4.15.1(vue@3.5.44(typescript@7.0.2)))(vue@3.5.44(typescript@7.0.2))(vuetify@4.3.1)(yup@1.7.1)
+        specifier: 1.0.0-beta.0
+        version: 1.0.0-beta.0(@qnx/composables@1.0.0-beta.2(axios@1.21.0(debug@4.4.3))(vue@3.5.44(typescript@7.0.2)))(@tinymce/tinymce-vue@6.3.0(vue@3.5.44(typescript@7.0.2)))(axios@1.21.0(debug@4.4.3))(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vue@3.5.44(typescript@7.0.2)))(vee-validate@4.15.1(vue@3.5.44(typescript@7.0.2)))(vue@3.5.44(typescript@7.0.2))(vuetify@4.3.1)
       '@tinymce/tinymce-vue':
         specifier: 6.3.0
         version: 6.3.0(vue@3.5.44(typescript@7.0.2))
@@ -65,9 +65,6 @@ importers:
       '@playwright/test':
         specifier: ^1.64.1
         version: 1.64.1
-      '@qnx/client':
-        specifier: ^0.8.10
-        version: 0.8.10
       '@types/js-cookie':
         specifier: ^3.0.6
         version: 3.0.6
@@ -518,39 +515,29 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  '@qnx/client@0.8.10':
-    resolution: {integrity: sha512-Hy/o3iAuAvyl2/6nczWLkBYhdmotBO6RjmqdomLpbiQyFP91MbkULxtNJcausndjoLc6KXc8744i82PG431prg==}
+  '@qnx/client@1.0.0-beta.2':
+    resolution: {integrity: sha512-N6rPOaV193JNKcctUhrwAAfV+6MgCO1RSo3ZK9slbWADQ1XzhwNK3jpSMRd5parSHhR5JQ1NoAdUV5GMtijfwg==}
 
-  '@qnx/composables@0.8.1':
-    resolution: {integrity: sha512-YGd/I8nqsl7Sp3ZJZHAPYVZpbG1UmKmgZoHzkTExtMokOP+JzDgivy7Y9RJcQfFhuusBC9qE3FNafN+Zgj4+/Q==}
+  '@qnx/composables@1.0.0-beta.2':
+    resolution: {integrity: sha512-tBtb21fOLDuF4MDMpCfhThKm9O15QjuGMH2ObU/vcXx1yNNceNLuHST9oC4v9LnDFgioSy/gzrnSJTTg9HKkWw==}
+    engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
-      axios: '*'
-      vue: '*'
-    peerDependenciesMeta:
-      axios:
-        optional: true
-      vue:
-        optional: true
+      axios: ^1.2.3
+      vue: ^3.3.0
 
-  '@qnx/vuetify@0.8.5':
-    resolution: {integrity: sha512-LzDX9pD//eOSmOdHAmUfnBxVVHLUsB2o3xMobFgUvI2xzaMxLwCFb45AS8rcHIYVPfxQQfhp2l3tHmPdS+VMSg==}
-    engines: {node: ^18.13 || ^20.11 || >=22}
+  '@qnx/vuetify@1.0.0-beta.0':
+    resolution: {integrity: sha512-1pScrqmfEO9UBp4Mm9SYqdn1x8NSSgXihYO7XkPwMNJqkMuJ7iWMJcNuNPx3L1tB6GXC5Moq4+Hea06ajbC+BA==}
+    engines: {node: ^20.19 || >=22.12}
     peerDependencies:
-      '@mdi/js': '*'
-      '@qnx/composables': '*'
-      '@tinymce/tinymce-vue': '*'
-      axios: '*'
-      pinia: 3.x
-      vee-validate: '*'
-      vue: '*'
+      '@qnx/composables': ^1.0.0-beta.2
+      '@tinymce/tinymce-vue': ^6.2.0
+      axios: ^1.2.3
+      pinia: 3.x || 4.x
+      vee-validate: ^4.12.0
+      vue: ^3.5.2
       vuetify: ^4.1.0
-      yup: '*'
     peerDependenciesMeta:
-      '@mdi/js':
-        optional: true
       '@tinymce/tinymce-vue':
-        optional: true
-      yup:
         optional: true
 
   '@rolldown/binding-android-arm-eabi@1.2.16':
@@ -2641,25 +2628,24 @@ snapshots:
     dependencies:
       playwright: 1.64.1
 
-  '@qnx/client@0.8.10': {}
+  '@qnx/client@1.0.0-beta.2': {}
 
-  '@qnx/composables@0.8.1(axios@1.21.0(debug@4.4.3))(vue@3.5.44(typescript@7.0.2))':
-    optionalDependencies:
+  '@qnx/composables@1.0.0-beta.2(axios@1.21.0(debug@4.4.3))(vue@3.5.44(typescript@7.0.2))':
+    dependencies:
+      '@qnx/client': 1.0.0-beta.2
       axios: 1.21.0(debug@4.4.3)
       vue: 3.5.44(typescript@7.0.2)
 
-  '@qnx/vuetify@0.8.5(@mdi/js@7.4.47)(@qnx/composables@0.8.1(axios@1.21.0(debug@4.4.3))(vue@3.5.44(typescript@7.0.2)))(@tinymce/tinymce-vue@6.3.0(vue@3.5.44(typescript@7.0.2)))(axios@1.21.0(debug@4.4.3))(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vue@3.5.44(typescript@7.0.2)))(vee-validate@4.15.1(vue@3.5.44(typescript@7.0.2)))(vue@3.5.44(typescript@7.0.2))(vuetify@4.3.1)(yup@1.7.1)':
+  '@qnx/vuetify@1.0.0-beta.0(@qnx/composables@1.0.0-beta.2(axios@1.21.0(debug@4.4.3))(vue@3.5.44(typescript@7.0.2)))(@tinymce/tinymce-vue@6.3.0(vue@3.5.44(typescript@7.0.2)))(axios@1.21.0(debug@4.4.3))(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vue@3.5.44(typescript@7.0.2)))(vee-validate@4.15.1(vue@3.5.44(typescript@7.0.2)))(vue@3.5.44(typescript@7.0.2))(vuetify@4.3.1)':
     dependencies:
-      '@qnx/composables': 0.8.1(axios@1.21.0(debug@4.4.3))(vue@3.5.44(typescript@7.0.2))
+      '@qnx/composables': 1.0.0-beta.2(axios@1.21.0(debug@4.4.3))(vue@3.5.44(typescript@7.0.2))
       axios: 1.21.0(debug@4.4.3)
       pinia: 4.1.0(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vue@3.5.44(typescript@7.0.2))
       vee-validate: 4.15.1(vue@3.5.44(typescript@7.0.2))
       vue: 3.5.44(typescript@7.0.2)
       vuetify: 4.3.1(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vite-plugin-vuetify@2.1.3)(vue@3.5.44(typescript@7.0.2))
     optionalDependencies:
-      '@mdi/js': 7.4.47
       '@tinymce/tinymce-vue': 6.3.0(vue@3.5.44(typescript@7.0.2))
-      yup: 1.7.1
 
   '@rolldown/binding-android-arm-eabi@1.2.16':
     optional: true

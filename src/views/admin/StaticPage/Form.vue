@@ -5,17 +5,17 @@
     method="PUT"
     :initial-values="initialValues"
     :validation-schema="schema"
-    @submited-success="useFormSuccess"
-    @submited-error="useFormError"
+    @success="useFormSuccess"
+    @error="useFormError"
   >
     <FormSection title="Page content" description="Published as written on the public site.">
       <v-col cols="12">
         <vq-text-field name="title" label="Title" placeholder="Title" />
       </v-col>
       <v-col cols="12">
-        <p class="text-body-medium font-weight-medium mb-2">Description</p>
         <div class="static-page-editor">
-          <vq-text-editor :is-dark="isDark" name="description" />
+          <!-- Follows the light or dark theme by itself. -->
+          <vq-text-editor label="Description" name="description" />
         </div>
       </v-col>
     </FormSection>
@@ -26,11 +26,10 @@
 </template>
 
 <script lang="ts">
-import { defineAsyncComponent, defineComponent, computed } from 'vue'
+import { defineAsyncComponent, defineComponent } from 'vue'
 import * as yup from 'yup'
 import { useRoute } from 'vue-router'
 import { useFormSuccess, useFormError } from '@/composables/formResponse'
-import { useAppStore } from '@/store/reactivity/app'
 
 import { Portal } from '@/utils/portal'
 import type { PropType } from 'vue'
@@ -52,8 +51,6 @@ export default defineComponent({
     }
   },
   setup() {
-    const appStore = useAppStore()
-
     const schema = yup.object({
       title: yup.string().required().max(50).label('Title'),
       description: yup.string().required().max(5000).label('Description')
@@ -65,8 +62,7 @@ export default defineComponent({
       schema,
       route,
       useFormSuccess,
-      useFormError,
-      isDark: computed(() => appStore.theme === 'dark')
+      useFormError
     }
   }
 })

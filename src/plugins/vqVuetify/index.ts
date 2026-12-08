@@ -1,6 +1,6 @@
 import { defineAsyncComponent } from 'vue'
 import { _axios } from '@/plugins/axios'
-import { setAxiosInstance } from '@qnx/composables/axios'
+import { setAxiosInstance } from '@qnx/composables'
 import type { App } from 'vue'
 
 setAxiosInstance(_axios)

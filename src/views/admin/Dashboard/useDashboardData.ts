@@ -1,5 +1,5 @@
 import { onBeforeUnmount, ref, shallowRef } from 'vue'
-import { useAsyncAxios } from '@qnx/composables/axios'
+import { useAsyncAxios } from '@qnx/composables'
 import type {
   DashboardCategory,
   DashboardProduct,
