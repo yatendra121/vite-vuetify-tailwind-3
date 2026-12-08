@@ -18,11 +18,17 @@
       </div>
     </vq-table-filter>
     <v-divider />
-    <VqDataTable :headers="headers" :id="id" action="product">
+    <VqDataTable
+      :headers="headers"
+      :id="id"
+      action="product"
+      :items-per-page="customizer.settings.tableRowsPerPage"
+      :sort-by="sortBy"
+    >
       <template #item="{ item, index }">
           <tr>
             <VqSerialNo :index="index + 1" />
-            <td><span class="cell-truncate" :title="item.name">{{ item.name }}</span></td>
+            <td><IdentityCell :name="item.name" /></td>
             <td>{{ item.price }}</td>
             <td>{{ item.salePrice }}</td>
             <td>
@@ -45,6 +51,9 @@
             </td>
           </tr>
         </template>
+      <template #loading>
+        <v-skeleton-loader type="table-row@5" />
+      </template>
       <template #no-data>
         <EmptyState />
       </template>
@@ -54,11 +63,16 @@
 
 <script lang="ts" setup>
 import { mdiMagnify, mdiPlus } from '@mdi/js'
+import { useCustomizerStore } from '@/store/reactivity/customizer'
 import { collectVqHeaders, useVqDataTable } from '@qnx/vuetify'
 import type { Product } from '@/types/product'
 const id = 'product_list'
 
+// Read when the table opens; its footer can still change it.
+const customizer = useCustomizerStore()
 const VqDataTable = useVqDataTable<Product>()
+// Sorted by name until a header is clicked, as before @qnx/vuetify 1.0.
+const sortBy = [{ key: 'name', order: 'asc' as const }]
 const headers = collectVqHeaders([
   { title: 'Name', key: 'name' },
   { title: 'Price', key: 'price' },

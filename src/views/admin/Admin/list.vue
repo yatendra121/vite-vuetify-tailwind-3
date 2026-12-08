@@ -30,11 +30,17 @@
       </div>
     </vq-table-filter>
     <v-divider />
-    <VqDataTable :headers="headers" :id="id" action="user">
+    <VqDataTable
+      :headers="headers"
+      :id="id"
+      action="user"
+      :items-per-page="customizer.settings.tableRowsPerPage"
+      :sort-by="sortBy"
+    >
       <template #item="{ item, index }">
           <tr>
             <VqSerialNo :index="index + 1" />
-            <td><span class="cell-truncate" :title="item.name">{{ item.name }}</span></td>
+            <td><IdentityCell :name="item.name" /></td>
             <td><span class="cell-truncate" :title="item.email">{{ item.email }}</span></td>
             <td>{{ toCapitalize(item.gender ?? '') }}</td>
             <td>{{ toDateTime(item.createdAt) }}</td>
@@ -58,6 +64,9 @@
             </td>
           </tr>
         </template>
+      <template #loading>
+        <v-skeleton-loader type="table-row@5" />
+      </template>
       <template #no-data>
         <EmptyState />
       </template>
@@ -67,14 +76,19 @@
 
 <script lang="ts" setup>
 import { mdiMagnify, mdiPlus } from '@mdi/js'
+import { useCustomizerStore } from '@/store/reactivity/customizer'
 import { collectVqHeaders, useVqDataTable, VqSerialNo } from '@qnx/vuetify'
 import { useDateRepository } from '@/composables/date'
 import { useStringRepository } from '@/composables/string'
 import type { User } from '@/types'
 const id = 'user_data_table'
 
+// Read when the table opens; its footer can still change it.
+const customizer = useCustomizerStore()
 const VqDataTable = useVqDataTable<User>()
 
+// Sorted by name until a header is clicked, as before @qnx/vuetify 1.0.
+const sortBy = [{ key: 'name', order: 'asc' as const }]
 const headers = collectVqHeaders([
   { title: 'Name', key: 'name' },
   { title: 'Email', key: 'email' },

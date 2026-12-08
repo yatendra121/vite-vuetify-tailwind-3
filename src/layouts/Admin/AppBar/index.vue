@@ -1,19 +1,56 @@
 <template>
-  <v-app-bar height="64" flat border="b">
+  <v-app-bar
+    height="60"
+    flat
+    color="background"
+    :absolute="customizer.settings.header === 'static'"
+    :extended="horizontal"
+    extension-height="44"
+  >
     <v-app-bar-nav-icon
+      v-if="!horizontal"
       aria-label="Toggle navigation"
       @click="appStore.changeSidebar"
     />
 
-    <AppLogo v-if="mobile" class="ms-1" />
+    <!-- Phones have no room for the name beside the header's four buttons. -->
+    <AppLogo v-if="mobile || horizontal" :icon-only="xs" class="ms-3" />
 
     <v-spacer />
-
     <v-btn
-      :icon="theme === 'dark' ? mdiWeatherSunny : mdiWeatherNight"
-      :aria-label="theme === 'dark' ? 'Use light theme' : 'Use dark theme'"
-      @click="appStore.changeTheme()"
+      :icon="mdiTuneVariant"
+      aria-label="Customize appearance"
+      @click="customizer.panelOpen = !customizer.panelOpen"
     />
+
+
+    <v-menu location="bottom end">
+      <template #activator="{ props }">
+        <v-btn
+          v-bind="props"
+          :icon="modeIcon"
+          :aria-label="`Theme: ${modeLabel}`"
+        />
+      </template>
+      <v-list class="py-1" min-width="180" aria-label="Theme">
+        <v-list-item
+          v-for="option in modeOptions"
+          :key="option.value"
+          :prepend-icon="option.icon"
+          :title="option.title"
+          :subtitle="option.value === 'system' ? `Now ${customizer.resolvedTheme}` : undefined"
+          :active="customizer.settings.mode === option.value"
+          color="primary"
+          role="menuitemradio"
+          :aria-checked="customizer.settings.mode === option.value"
+          @click="customizer.setMode(option.value)"
+        >
+          <template v-if="customizer.settings.mode === option.value" #append>
+            <v-icon :icon="mdiCheck" size="18" />
+          </template>
+        </v-list-item>
+      </v-list>
+    </v-menu>
 
     <v-btn
       :icon="mdiBellOutline"
@@ -30,7 +67,7 @@
           :class="{ 'px-2': !mobile }"
           aria-label="Account menu"
         >
-          <v-avatar color="primary" size="32" class="text-body-small font-weight-bold">
+          <v-avatar color="accent" size="32" class="text-body-small font-weight-bold">
             {{ initials }}
           </v-avatar>
           <template v-if="!mobile">
@@ -63,6 +100,10 @@
         </v-list>
       </v-card>
     </v-menu>
+
+    <template v-if="horizontal" #extension>
+      <HorizontalNav />
+    </template>
   </v-app-bar>
   <Notification v-model="notificationToggle" />
 </template>
@@ -73,32 +114,44 @@ import { useDisplay } from 'vuetify'
 import {
   mdiAccountCircleOutline,
   mdiBellOutline,
+  mdiCheck,
   mdiChevronDown,
   mdiLogout,
-  mdiWeatherNight,
-  mdiWeatherSunny
+  mdiTuneVariant
 } from '@mdi/js'
+import { MODE_OPTIONS as modeOptions } from '@/layouts/Admin/Customizer/modes'
 import { useAppStore } from '@/store/reactivity/app'
 import { useProfileStore } from '@/store/reactivity/profile'
+import { useCustomizerStore } from '@/store/reactivity/customizer'
 import { useAuthProfileRepository } from '@/composables/auth/useAuthUserRepository'
+import { getInitials } from '@/composables/string'
 import AppLogo from '@/components/Basic/AppLogo.vue'
 import Notification from './Notification.vue'
+import HorizontalNav from './HorizontalNav.vue'
 
-const { mobile } = useDisplay()
+const { mobile, xs } = useDisplay()
+
+const customizer = useCustomizerStore()
+const horizontal = computed(
+  () => !mobile.value && customizer.settings.navLayout === 'horizontal'
+)
 
 //State management
 const appStore = useAppStore()
 const profileStore = useProfileStore()
-const theme = computed(() => appStore.themeValue)
+const currentMode = computed(
+  () => modeOptions.find(({ value }) => value === customizer.settings.mode)!
+)
+// In system mode, show what's on screen so the icon matches the page.
+const modeIcon = computed(() =>
+  customizer.settings.mode === 'system'
+    ? modeOptions.find(({ value }) => value === customizer.resolvedTheme)!.icon
+    : currentMode.value.icon
+)
+const modeLabel = computed(() => currentMode.value.title)
 const authProfile = computed(() => profileStore.authProfile)
 
-const initials = computed(() =>
-  (authProfile.value?.name ?? '')
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((word: string) => word.charAt(0).toUpperCase())
-    .join('')
-)
+const initials = computed(() => getInitials(authProfile.value?.name))
 
 //Router
 const router = useRouter()

@@ -18,11 +18,17 @@
       </div>
     </vq-table-filter>
     <v-divider />
-    <VqDataTable :headers="headers" :id="id" action="category">
+    <VqDataTable
+      :headers="headers"
+      :id="id"
+      action="category"
+      :items-per-page="customizer.settings.tableRowsPerPage"
+      :sort-by="sortBy"
+    >
       <template #item="{ item, index }">
           <tr>
             <VqSerialNo :index="index + 1" />
-            <td><span class="cell-truncate" :title="item.name">{{ item.name }}</span></td>
+            <td><IdentityCell :name="item.name" /></td>
             <td>
               <vq-datatable-item-change-status
                 action="category/change-status"
@@ -43,6 +49,9 @@
             </td>
           </tr>
         </template>
+      <template #loading>
+        <v-skeleton-loader type="table-row@5" />
+      </template>
       <template #no-data>
         <EmptyState />
       </template>
@@ -52,12 +61,17 @@
 
 <script lang="ts" setup>
 import { mdiMagnify, mdiPlus } from '@mdi/js'
+import { useCustomizerStore } from '@/store/reactivity/customizer'
 import { useVqDataTable, collectVqHeaders, VqSerialNo } from '@qnx/vuetify'
 import type { Category } from '@/types/category'
 const id = 'category_list'
 
+// Read when the table opens; its footer can still change it.
+const customizer = useCustomizerStore()
 const VqDataTable = useVqDataTable<Category>()
 
+// Sorted by name until a header is clicked, as before @qnx/vuetify 1.0.
+const sortBy = [{ key: 'name', order: 'asc' as const }]
 const headers = collectVqHeaders([
   { title: 'Name', key: 'name' },
   { title: 'Status', sortable: false, key: 'status' },
