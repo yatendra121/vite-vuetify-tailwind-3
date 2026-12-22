@@ -19,9 +19,9 @@
     </vq-table-filter>
     <v-divider />
     <VqDataTable :headers="headers" :id="id" action="product" :sort-by="sortBy">
-      <template #item="{ item, index }">
+      <template #item="{ item }">
           <tr>
-            <VqSerialNo :index="index + 1" />
+            <VqSerialNo />
             <td><span class="cell-truncate" :title="item.name">{{ item.name }}</span></td>
             <td>{{ item.price }}</td>
             <td>{{ item.salePrice }}</td>

@@ -31,9 +31,9 @@
     </vq-table-filter>
     <v-divider />
     <VqDataTable :headers="headers" :id="id" action="user" :sort-by="sortBy">
-      <template #item="{ item, index }">
+      <template #item="{ item }">
           <tr>
-            <VqSerialNo :index="index + 1" />
+            <VqSerialNo />
             <td><span class="cell-truncate" :title="item.name">{{ item.name }}</span></td>
             <td><span class="cell-truncate" :title="item.email">{{ item.email }}</span></td>
             <td>{{ toCapitalize(item.gender ?? '') }}</td>

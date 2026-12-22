@@ -19,7 +19,7 @@
       </div>
     </vq-table-filter>
     <v-divider />
-        <VqList density="compact" action="user" :id="id" :page-size="10">
+        <VqList density="compact" action="user" :id="id" :items-per-page="10">
           <template #default="{ items }">
             <v-table>
               <thead>

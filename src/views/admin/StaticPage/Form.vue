@@ -16,7 +16,10 @@
 
         <v-col cols="12">
           <!-- Follows the light or dark theme by itself. -->
-          <vq-text-editor name="description" />
+          <vq-text-editor
+            name="description"
+            :tinymce-script-src="tinymceScriptSrc"
+          />
         </v-col>
         <v-col cols="12" class="d-flex justify-end">
             <vq-submit-btn></vq-submit-btn>
@@ -33,8 +36,11 @@ import * as yup from 'yup'
 import { useRoute } from 'vue-router'
 import { useFormSuccess, useFormError } from '@/composables/formResponse'
 
+import { Portal } from '@/utils/portal'
 import type { PropType } from 'vue'
 import type { InitialValues } from '@/types'
+
+const tinymceScriptSrc = `${Portal.getInstance().getBaseUrl().replace(/\/+$/, '')}/static/tinymce/tinymce.min.js`
 
 export default defineComponent({
   props: {
@@ -54,6 +60,7 @@ export default defineComponent({
     return {
       schema,
       route,
+      tinymceScriptSrc,
       useFormSuccess,
       useFormError
     }
