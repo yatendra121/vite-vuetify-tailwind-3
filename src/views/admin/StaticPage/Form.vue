@@ -15,7 +15,11 @@
       <v-col cols="12">
         <div class="static-page-editor">
           <!-- Follows the light or dark theme by itself. -->
-          <vq-text-editor label="Description" name="description" />
+          <vq-text-editor
+            label="Description"
+            name="description"
+            :tinymce-script-src="tinymceScriptSrc"
+          />
         </div>
       </v-col>
     </FormSection>
@@ -37,10 +41,10 @@ import type { InitialValues } from '@/types'
 
 // The rich text editor is only needed on this page.
 const VqTextEditor = defineAsyncComponent(async () => {
-  const { setConfig, VqTextEditor } = await import('@qnx/vuetify/integrations')
-  setConfig({ baseUrl: Portal.getInstance().getBaseUrl() })
+  const { VqTextEditor } = await import('@qnx/vuetify/integrations')
   return VqTextEditor
 })
+const tinymceScriptSrc = `${Portal.getInstance().getBaseUrl().replace(/\/+$/, '')}/static/tinymce/tinymce.min.js`
 
 export default defineComponent({
   components: { VqTextEditor },
@@ -61,6 +65,7 @@ export default defineComponent({
     return {
       schema,
       route,
+      tinymceScriptSrc,
       useFormSuccess,
       useFormError
     }

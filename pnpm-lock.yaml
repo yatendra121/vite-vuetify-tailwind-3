@@ -11,11 +11,11 @@ importers:
   .:
     dependencies:
       '@qnx/composables':
-        specifier: 1.0.0-beta.2
-        version: 1.0.0-beta.2(axios@1.21.0(debug@4.4.3))(vue@3.5.44(typescript@7.0.2))
+        specifier: 1.0.0-beta.4
+        version: 1.0.0-beta.4(axios@1.21.0(debug@4.4.3))(vue@3.5.44(typescript@7.0.2))
       '@qnx/vuetify':
-        specifier: 1.0.0-beta.0
-        version: 1.0.0-beta.0(@qnx/composables@1.0.0-beta.2(axios@1.21.0(debug@4.4.3))(vue@3.5.44(typescript@7.0.2)))(@tinymce/tinymce-vue@6.3.0(vue@3.5.44(typescript@7.0.2)))(axios@1.21.0(debug@4.4.3))(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vue@3.5.44(typescript@7.0.2)))(vee-validate@4.15.1(vue@3.5.44(typescript@7.0.2)))(vue@3.5.44(typescript@7.0.2))(vuetify@4.3.1)
+        specifier: 1.0.0-beta.2
+        version: 1.0.0-beta.2(@qnx/composables@1.0.0-beta.4(axios@1.21.0(debug@4.4.3))(vue@3.5.44(typescript@7.0.2)))(@tinymce/tinymce-vue@6.3.0(vue@3.5.44(typescript@7.0.2)))(axios@1.21.0(debug@4.4.3))(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vue@3.5.44(typescript@7.0.2)))(vee-validate@4.15.1(vue@3.5.44(typescript@7.0.2)))(vue@3.5.44(typescript@7.0.2))(vuetify@4.4.1)
       '@tinymce/tinymce-vue':
         specifier: 6.3.0
         version: 6.3.0(vue@3.5.44(typescript@7.0.2))
@@ -106,7 +106,7 @@ importers:
         version: 10.12.0(@typescript-eslint/parser@8.72.1(eslint@10.14.0))(eslint@10.14.0)(vue-eslint-parser@10.4.1(eslint@10.14.0))
       eslint-plugin-vuetify:
         specifier: ^2.7.3
-        version: 2.7.3(@typescript-eslint/parser@8.72.1(eslint@10.14.0))(eslint@10.14.0)(vue-eslint-parser@10.4.1(eslint@10.14.0))(vuetify@4.3.1)
+        version: 2.7.3(@typescript-eslint/parser@8.72.1(eslint@10.14.0))(eslint@10.14.0)(vue-eslint-parser@10.4.1(eslint@10.14.0))(vuetify@4.4.1)
       globals:
         specifier: ^17.14.0
         version: 17.14.0
@@ -127,7 +127,7 @@ importers:
         version: 8.3.5(@types/node@26.6.6)(sass@1.107.1)(terser@5.51.2)
       vite-plugin-vuetify:
         specifier: 2.1.3
-        version: 2.1.3(vite@8.3.5(@types/node@26.6.6)(sass@1.107.1)(terser@5.51.2))(vue@3.5.44(typescript@7.0.2))(vuetify@4.3.1)
+        version: 2.1.3(vite@8.3.5(@types/node@26.6.6)(sass@1.107.1)(terser@5.51.2))(vue@3.5.44(typescript@7.0.2))(vuetify@4.4.1)
       vitest:
         specifier: ^5.0.5
         version: 5.0.5(@types/node@26.6.6)(vite@8.3.5(@types/node@26.6.6)(sass@1.107.1)(terser@5.51.2))
@@ -135,8 +135,8 @@ importers:
         specifier: ^3.3.14
         version: 3.3.14
       vuetify:
-        specifier: ~4.3.1
-        version: 4.3.1(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vite-plugin-vuetify@2.1.3)(vue@3.5.44(typescript@7.0.2))
+        specifier: ~4.4.1
+        version: 4.4.1(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vite-plugin-vuetify@2.1.3)(vue@3.5.44(typescript@7.0.2))
 
 packages:
 
@@ -515,27 +515,27 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  '@qnx/client@1.0.0-beta.2':
-    resolution: {integrity: sha512-N6rPOaV193JNKcctUhrwAAfV+6MgCO1RSo3ZK9slbWADQ1XzhwNK3jpSMRd5parSHhR5JQ1NoAdUV5GMtijfwg==}
+  '@qnx/client@1.0.0-beta.5':
+    resolution: {integrity: sha512-Z0/k0CX5infmQTV1lqf1ZaD0scU+Mwf+vV2KuE2lceei/G8LuoCawzWLMIiRfO/3FndQFi8jnynRtz5kktL3Qw==}
 
-  '@qnx/composables@1.0.0-beta.2':
-    resolution: {integrity: sha512-tBtb21fOLDuF4MDMpCfhThKm9O15QjuGMH2ObU/vcXx1yNNceNLuHST9oC4v9LnDFgioSy/gzrnSJTTg9HKkWw==}
+  '@qnx/composables@1.0.0-beta.4':
+    resolution: {integrity: sha512-s3FvTrsqWI8dBwJSHJy1lcqZmZKqBHerpNmSeCntqaSglbGUb4xn9PODP9RXMhjnQLemIxr24m70HjOhXw4dig==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
-      axios: ^1.2.3
+      axios: ^1.2.4
       vue: ^3.3.0
 
-  '@qnx/vuetify@1.0.0-beta.0':
-    resolution: {integrity: sha512-1pScrqmfEO9UBp4Mm9SYqdn1x8NSSgXihYO7XkPwMNJqkMuJ7iWMJcNuNPx3L1tB6GXC5Moq4+Hea06ajbC+BA==}
+  '@qnx/vuetify@1.0.0-beta.2':
+    resolution: {integrity: sha512-ZRu6MNRhx+WDjmZLzV5MsBDqybl296gaCwnWQ0WrIfrnVbNMRvW2sGtABKnpZXFEYCxcEamdL2fTaUexl7gcPg==}
     engines: {node: ^20.19 || >=22.12}
     peerDependencies:
       '@qnx/composables': ^1.0.0-beta.2
       '@tinymce/tinymce-vue': ^6.2.0
       axios: ^1.2.3
       pinia: 3.x || 4.x
-      vee-validate: ^4.12.0
+      vee-validate: ^4.13.0
       vue: ^3.5.2
-      vuetify: ^4.1.0
+      vuetify: ^4.4.0
     peerDependenciesMeta:
       '@tinymce/tinymce-vue':
         optional: true
@@ -2139,10 +2139,10 @@ packages:
       typescript:
         optional: true
 
-  vuetify@4.3.1:
-    resolution: {integrity: sha512-Za1byYks0LyTwuXozHSI6P82j9NmzB0AJyLD+gRlfSUtj/wK0Lw7eiBVCUZLEcXehNY44CIovJjUKLtsVCN54g==}
+  vuetify@4.4.1:
+    resolution: {integrity: sha512-V0Gx0oS1hs8vCGYZUzAVyc/nvWHBpAQ+J5EOENqjCjlYGlSOIkLj9evfvgusLDzxcQi13imjwIYOOZSqFvaRNA==}
     peerDependencies:
-      typescript: '>=4.7'
+      typescript: '>=5.4'
       vite-plugin-vuetify: '>=2.1.0'
       vue: ^3.5.0 || ^3.6.0-0
       webpack-plugin-vuetify: '>=3.1.0'
@@ -2628,22 +2628,22 @@ snapshots:
     dependencies:
       playwright: 1.64.1
 
-  '@qnx/client@1.0.0-beta.2': {}
+  '@qnx/client@1.0.0-beta.5': {}
 
-  '@qnx/composables@1.0.0-beta.2(axios@1.21.0(debug@4.4.3))(vue@3.5.44(typescript@7.0.2))':
+  '@qnx/composables@1.0.0-beta.4(axios@1.21.0(debug@4.4.3))(vue@3.5.44(typescript@7.0.2))':
     dependencies:
-      '@qnx/client': 1.0.0-beta.2
+      '@qnx/client': 1.0.0-beta.5
       axios: 1.21.0(debug@4.4.3)
       vue: 3.5.44(typescript@7.0.2)
 
-  '@qnx/vuetify@1.0.0-beta.0(@qnx/composables@1.0.0-beta.2(axios@1.21.0(debug@4.4.3))(vue@3.5.44(typescript@7.0.2)))(@tinymce/tinymce-vue@6.3.0(vue@3.5.44(typescript@7.0.2)))(axios@1.21.0(debug@4.4.3))(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vue@3.5.44(typescript@7.0.2)))(vee-validate@4.15.1(vue@3.5.44(typescript@7.0.2)))(vue@3.5.44(typescript@7.0.2))(vuetify@4.3.1)':
+  '@qnx/vuetify@1.0.0-beta.2(@qnx/composables@1.0.0-beta.4(axios@1.21.0(debug@4.4.3))(vue@3.5.44(typescript@7.0.2)))(@tinymce/tinymce-vue@6.3.0(vue@3.5.44(typescript@7.0.2)))(axios@1.21.0(debug@4.4.3))(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vue@3.5.44(typescript@7.0.2)))(vee-validate@4.15.1(vue@3.5.44(typescript@7.0.2)))(vue@3.5.44(typescript@7.0.2))(vuetify@4.4.1)':
     dependencies:
-      '@qnx/composables': 1.0.0-beta.2(axios@1.21.0(debug@4.4.3))(vue@3.5.44(typescript@7.0.2))
+      '@qnx/composables': 1.0.0-beta.4(axios@1.21.0(debug@4.4.3))(vue@3.5.44(typescript@7.0.2))
       axios: 1.21.0(debug@4.4.3)
       pinia: 4.1.0(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vue@3.5.44(typescript@7.0.2))
       vee-validate: 4.15.1(vue@3.5.44(typescript@7.0.2))
       vue: 3.5.44(typescript@7.0.2)
-      vuetify: 4.3.1(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vite-plugin-vuetify@2.1.3)(vue@3.5.44(typescript@7.0.2))
+      vuetify: 4.4.1(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vite-plugin-vuetify@2.1.3)(vue@3.5.44(typescript@7.0.2))
     optionalDependencies:
       '@tinymce/tinymce-vue': 6.3.0(vue@3.5.44(typescript@7.0.2))
 
@@ -3084,11 +3084,11 @@ snapshots:
 
   '@vue/shared@3.5.44': {}
 
-  '@vuetify/loader-shared@2.1.2(vue@3.5.44(typescript@7.0.2))(vuetify@4.3.1)':
+  '@vuetify/loader-shared@2.1.2(vue@3.5.44(typescript@7.0.2))(vuetify@4.4.1)':
     dependencies:
       upath: 2.0.1
       vue: 3.5.44(typescript@7.0.2)
-      vuetify: 4.3.1(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vite-plugin-vuetify@2.1.3)(vue@3.5.44(typescript@7.0.2))
+      vuetify: 4.4.1(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vite-plugin-vuetify@2.1.3)(vue@3.5.44(typescript@7.0.2))
 
   '@vuetify/v0@1.3.1(@vue/devtools-api@8.2.1)(vue@3.5.44(typescript@7.0.2))':
     dependencies:
@@ -3318,12 +3318,12 @@ snapshots:
     optionalDependencies:
       '@typescript-eslint/parser': 8.72.1(eslint@10.14.0)
 
-  eslint-plugin-vuetify@2.7.3(@typescript-eslint/parser@8.72.1(eslint@10.14.0))(eslint@10.14.0)(vue-eslint-parser@10.4.1(eslint@10.14.0))(vuetify@4.3.1):
+  eslint-plugin-vuetify@2.7.3(@typescript-eslint/parser@8.72.1(eslint@10.14.0))(eslint@10.14.0)(vue-eslint-parser@10.4.1(eslint@10.14.0))(vuetify@4.4.1):
     dependencies:
       eslint: 10.14.0
       eslint-plugin-vue: 10.12.0(@typescript-eslint/parser@8.72.1(eslint@10.14.0))(eslint@10.14.0)(vue-eslint-parser@10.4.1(eslint@10.14.0))
       requireindex: 1.2.0
-      vuetify: 4.3.1(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vite-plugin-vuetify@2.1.3)(vue@3.5.44(typescript@7.0.2))
+      vuetify: 4.4.1(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vite-plugin-vuetify@2.1.3)(vue@3.5.44(typescript@7.0.2))
     transitivePeerDependencies:
       - '@stylistic/eslint-plugin'
       - '@typescript-eslint/parser'
@@ -3991,14 +3991,14 @@ snapshots:
 
   verkit@0.5.0: {}
 
-  vite-plugin-vuetify@2.1.3(vite@8.3.5(@types/node@26.6.6)(sass@1.107.1)(terser@5.51.2))(vue@3.5.44(typescript@7.0.2))(vuetify@4.3.1):
+  vite-plugin-vuetify@2.1.3(vite@8.3.5(@types/node@26.6.6)(sass@1.107.1)(terser@5.51.2))(vue@3.5.44(typescript@7.0.2))(vuetify@4.4.1):
     dependencies:
-      '@vuetify/loader-shared': 2.1.2(vue@3.5.44(typescript@7.0.2))(vuetify@4.3.1)
+      '@vuetify/loader-shared': 2.1.2(vue@3.5.44(typescript@7.0.2))(vuetify@4.4.1)
       debug: 4.4.3
       upath: 2.0.1
       vite: 8.3.5(@types/node@26.6.6)(sass@1.107.1)(terser@5.51.2)
       vue: 3.5.44(typescript@7.0.2)
-      vuetify: 4.3.1(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vite-plugin-vuetify@2.1.3)(vue@3.5.44(typescript@7.0.2))
+      vuetify: 4.4.1(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vite-plugin-vuetify@2.1.3)(vue@3.5.44(typescript@7.0.2))
     transitivePeerDependencies:
       - supports-color
 
@@ -4116,13 +4116,13 @@ snapshots:
     optionalDependencies:
       typescript: 7.0.2
 
-  vuetify@4.3.1(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vite-plugin-vuetify@2.1.3)(vue@3.5.44(typescript@7.0.2)):
+  vuetify@4.4.1(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vite-plugin-vuetify@2.1.3)(vue@3.5.44(typescript@7.0.2)):
     dependencies:
       '@vuetify/v0': 1.3.1(@vue/devtools-api@8.2.1)(vue@3.5.44(typescript@7.0.2))
       vue: 3.5.44(typescript@7.0.2)
     optionalDependencies:
       typescript: 7.0.2
-      vite-plugin-vuetify: 2.1.3(vite@8.3.5(@types/node@26.6.6)(sass@1.107.1)(terser@5.51.2))(vue@3.5.44(typescript@7.0.2))(vuetify@4.3.1)
+      vite-plugin-vuetify: 2.1.3(vite@8.3.5(@types/node@26.6.6)(sass@1.107.1)(terser@5.51.2))(vue@3.5.44(typescript@7.0.2))(vuetify@4.4.1)
     transitivePeerDependencies:
       - '@adobe/leonardo-contrast-colors'
       - '@ant-design/colors'

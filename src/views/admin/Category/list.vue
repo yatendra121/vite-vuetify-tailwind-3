@@ -25,9 +25,9 @@
       :items-per-page="customizer.settings.tableRowsPerPage"
       :sort-by="sortBy"
     >
-      <template #item="{ item, index }">
+      <template #item="{ item }">
           <tr>
-            <VqSerialNo :index="index + 1" />
+            <VqSerialNo />
             <td><IdentityCell :name="item.name" /></td>
             <td>
               <vq-datatable-item-change-status

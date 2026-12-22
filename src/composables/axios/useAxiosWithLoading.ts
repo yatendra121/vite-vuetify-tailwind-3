@@ -6,13 +6,13 @@ import type { ApiSuccessResponseValue } from '@qnx/composables'
 
 export function useAxiosWithLoading<T>(url: string, args: UseAxiosOptions) {
     // useAxios aborts the request itself when the page is left before it answers.
-    const { data, isLoading, error, errorData } = useAxios<
+    const { data, isLoading, error } = useAxios<
         ApiSuccessResponseValue<T>
     >(url, args)
 
     syncRefLoading(isLoading)
 
-    const failed = computed(() => !!error.value || !!errorData.value)
+    const failed = computed(() => !!error.value)
 
     return { response: data, loading: isLoading, failed }
 }

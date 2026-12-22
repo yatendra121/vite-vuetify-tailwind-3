@@ -37,9 +37,9 @@
       :items-per-page="customizer.settings.tableRowsPerPage"
       :sort-by="sortBy"
     >
-      <template #item="{ item, index }">
+      <template #item="{ item }">
           <tr>
-            <VqSerialNo :index="index + 1" />
+            <VqSerialNo />
             <td><IdentityCell :name="item.name" /></td>
             <td><span class="cell-truncate" :title="item.email">{{ item.email }}</span></td>
             <td>{{ toCapitalize(item.gender ?? '') }}</td>

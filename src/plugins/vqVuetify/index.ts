@@ -8,9 +8,9 @@ setAxiosInstance(_axios)
 let library: Promise<typeof import('./components')> | undefined
 
 /**
- * Load @qnx/vuetify once. It is one module that also brings the form,
- * validation and date picker code, so it stays out of the first download:
- * the dashboard doesn't use it. Pages that do use it start it early.
+ * Load the library's shared tags once. They bring the form, validation and date
+ * picker code, so they stay out of the first download: the dashboard doesn't
+ * use them. Pages that do use them start it early.
  */
 export const loadVqVuetify = () => (library ??= import('./components'))
 
