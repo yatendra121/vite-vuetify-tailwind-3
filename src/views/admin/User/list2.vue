@@ -30,7 +30,7 @@
       </div>
     </vq-table-filter>
     <v-divider />
-    <VqDataTable :headers="headers" :id="id" action="user" :sort-by="sortBy">
+    <VqDataTable :headers="headers" serial-no :id="id" action="user" :sort-by="sortBy">
       <template #item="{ item }">
           <tr>
             <VqSerialNo />
@@ -67,7 +67,7 @@
 
 <script lang="ts" setup>
 import { mdiMagnify, mdiPlus } from '@mdi/js'
-import { useVqDataTable, VqSerialNo, collectVqHeaders } from '@qnx/vuetify'
+import { useVqDataTable, VqSerialNo } from '@qnx/vuetify'
 import { useDateRepository } from '@/composables/date'
 import { useStringRepository } from '@/composables/string'
 import VqDatatableItemChangeStatus from '@/components/Vuetify/VqDatatableItemChangeStatus'
@@ -79,14 +79,14 @@ const id = 'user_data_table'
 const VqDataTable = useVqDataTable<User>()
 // Sorted by name until a header is clicked, as before @qnx/vuetify 1.0.
 const sortBy = [{ key: 'name', order: 'asc' as const }]
-const headers = collectVqHeaders([
+const headers = [
   { title: 'Name', key: 'name' },
   { title: 'Email', key: 'email' },
   { title: 'Gender', key: 'gender' },
   { title: 'Created At', key: 'createdAt' },
   { title: 'Status', sortable: false, key: 'status' },
   { title: 'Actions', sortable: false, key: 'action' }
-])
+]
 
 const { toDateTime } = useDateRepository()
 const { toCapitalize } = useStringRepository()

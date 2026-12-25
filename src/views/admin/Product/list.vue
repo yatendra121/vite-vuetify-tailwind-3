@@ -18,7 +18,7 @@
       </div>
     </vq-table-filter>
     <v-divider />
-    <VqDataTable :headers="headers" :id="id" action="product" :sort-by="sortBy">
+    <VqDataTable :headers="headers" serial-no :id="id" action="product" :sort-by="sortBy">
       <template #item="{ item }">
           <tr>
             <VqSerialNo />
@@ -54,18 +54,18 @@
 
 <script lang="ts" setup>
 import { mdiMagnify, mdiPlus } from '@mdi/js'
-import { collectVqHeaders, useVqDataTable } from '@qnx/vuetify'
+import { useVqDataTable } from '@qnx/vuetify'
 import type { Product } from '@/types/product'
 const id = 'product_list'
 
 const VqDataTable = useVqDataTable<Product>()
 // Sorted by name until a header is clicked, as before @qnx/vuetify 1.0.
 const sortBy = [{ key: 'name', order: 'asc' as const }]
-const headers = collectVqHeaders([
+const headers = [
   { title: 'Name', key: 'name' },
   { title: 'Price', key: 'price' },
   { title: 'Sale Price', key: 'salePrice' },
   { title: 'Status', sortable: false, key: 'status' },
   { title: 'Actions', sortable: false, key: 'action' }
-])
+]
 </script>
