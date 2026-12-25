@@ -22,7 +22,7 @@
     "@apollo/client": "^4.3.5",
     "@builder.io/partytown": "^0.10.3",
     "@qnx/composables": "1.0.0-beta.4",
-    "@qnx/vuetify": "1.0.0-beta.2",
+    "@qnx/vuetify": "1.0.0-beta.3",
     "@tinymce/tinymce-vue": "6.3.0",
     "@trpc/client": "^11.22.1",
     "@vee-validate/yup": "^4.15.1",

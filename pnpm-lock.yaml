@@ -20,8 +20,8 @@ importers:
         specifier: 1.0.0-beta.4
         version: 1.0.0-beta.4(axios@1.21.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0))(vue@3.5.44(typescript@7.0.2))
       '@qnx/vuetify':
-        specifier: 1.0.0-beta.2
-        version: 1.0.0-beta.2(@qnx/composables@1.0.0-beta.4(axios@1.21.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0))(vue@3.5.44(typescript@7.0.2)))(@tinymce/tinymce-vue@6.3.0(vue@3.5.44(typescript@7.0.2)))(axios@1.21.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0))(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vue@3.5.44(typescript@7.0.2)))(vee-validate@4.15.1(vue@3.5.44(typescript@7.0.2)))(vue@3.5.44(typescript@7.0.2))(vuetify@4.4.1)
+        specifier: 1.0.0-beta.3
+        version: 1.0.0-beta.3(@qnx/composables@1.0.0-beta.4(axios@1.21.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0))(vue@3.5.44(typescript@7.0.2)))(@tinymce/tinymce-vue@6.3.0(vue@3.5.44(typescript@7.0.2)))(axios@1.21.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0))(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vue@3.5.44(typescript@7.0.2)))(vee-validate@4.15.1(vue@3.5.44(typescript@7.0.2)))(vue@3.5.44(typescript@7.0.2))(vuetify@4.4.1)
       '@tinymce/tinymce-vue':
         specifier: 6.3.0
         version: 6.3.0(vue@3.5.44(typescript@7.0.2))
@@ -1068,8 +1068,8 @@ packages:
       axios: ^1.2.4
       vue: ^3.3.0
 
-  '@qnx/vuetify@1.0.0-beta.2':
-    resolution: {integrity: sha512-ZRu6MNRhx+WDjmZLzV5MsBDqybl296gaCwnWQ0WrIfrnVbNMRvW2sGtABKnpZXFEYCxcEamdL2fTaUexl7gcPg==}
+  '@qnx/vuetify@1.0.0-beta.3':
+    resolution: {integrity: sha512-ZIGBAb2ISpZ7WXFeZBffdLc5+UdDq0PiO4VxRjqolhJizCo/sYiZ2fyeWghxaB11uWkfmnbuopAjh/x0o6xGfg==}
     engines: {node: ^20.19 || >=22.12}
     peerDependencies:
       '@qnx/composables': ^1.0.0-beta.2
@@ -5273,7 +5273,7 @@ snapshots:
       axios: 1.21.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
       vue: 3.5.44(typescript@7.0.2)
 
-  '@qnx/vuetify@1.0.0-beta.2(@qnx/composables@1.0.0-beta.4(axios@1.21.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0))(vue@3.5.44(typescript@7.0.2)))(@tinymce/tinymce-vue@6.3.0(vue@3.5.44(typescript@7.0.2)))(axios@1.21.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0))(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vue@3.5.44(typescript@7.0.2)))(vee-validate@4.15.1(vue@3.5.44(typescript@7.0.2)))(vue@3.5.44(typescript@7.0.2))(vuetify@4.4.1)':
+  '@qnx/vuetify@1.0.0-beta.3(@qnx/composables@1.0.0-beta.4(axios@1.21.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0))(vue@3.5.44(typescript@7.0.2)))(@tinymce/tinymce-vue@6.3.0(vue@3.5.44(typescript@7.0.2)))(axios@1.21.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0))(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@7.0.2)(vue@3.5.44(typescript@7.0.2)))(vee-validate@4.15.1(vue@3.5.44(typescript@7.0.2)))(vue@3.5.44(typescript@7.0.2))(vuetify@4.4.1)':
     dependencies:
       '@qnx/composables': 1.0.0-beta.4(axios@1.21.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0))(vue@3.5.44(typescript@7.0.2))
       axios: 1.21.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
